@@ -64,22 +64,8 @@ h1{font-weight:500;font-size:clamp(2.3rem,4.3vw,3.6rem);line-height:1.08;letter-
 .toc .note{display:none}
 .toc a:hover .t,.toc a:focus-visible .t,.toc a.lit .t{text-decoration:underline;text-underline-offset:3px}
 .map{margin:0}
-.map svg{width:100%;height:auto;display:block;overflow:visible}
-.map .base{fill:none;stroke:var(--ring);stroke-width:2}
-.map .hl{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;transition:opacity .2s}
-.map .station{font-family:var(--serif);font-style:italic;font-size:21px;fill:var(--ink)}
-.map .station-sub{font-family:var(--sans);font-size:13px;fill:var(--ink2)}
-.map .verb{font-family:var(--serif);font-style:italic;font-size:17px;fill:var(--ink2)}
-.map .chev{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mapnote{font-family:var(--sans);text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 6px}
-.mapnote b{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.3}
-.mapnote span{font-size:13.5px;line-height:1.45;color:var(--ink2)}
-.mapnote.prompt span{font-size:14px}
-.map .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.6,.1,.3,1) forwards}
-.map .late{opacity:0;animation:fade .6s ease forwards;animation-delay:1.3s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.map .draw{animation:none;stroke-dashoffset:0}.map .late{animation:none;opacity:1}.map .hl{transition:none}}
+.map svg{width:100%;height:auto;display:block}
+.field svg{cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 
 /* project sections */
 .project{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);gap:52px;padding:84px 0;border-top:1px solid var(--line);align-items:start}
@@ -121,13 +107,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .readouts dt{font-size:13px;line-height:1.35;color:var(--ink2);margin:0 0 2px}
 .readouts dd{margin:0;font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
 .readouts dd small{font-size:13px;color:var(--ink2);font-weight:400}
+.mscell{transition:fill .3s}
 .vbar{margin:16px 0 0}
 .vbar .lab{display:flex;justify-content:space-between;gap:12px;font-family:var(--sans);font-size:13px;color:var(--ink2);margin-bottom:5px}
 .vbar .track{display:flex;height:24px;border-radius:4px;overflow:hidden;background:var(--wash)}
 .vbar .sg{height:100%;transition:width .25s ease}
 .vbar .keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--sans);font-size:13.5px;margin-top:7px}
 .vbar .keys b{font-weight:600;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.vbar .sg{transition:none}}
+@media (prefers-reduced-motion:reduce){.vbar .sg,.mscell{transition:none}}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
 .ends{display:flex;justify-content:space-between;font-family:var(--sans);font-size:12.5px;color:var(--ink2);margin-top:2px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
@@ -152,9 +139,7 @@ footer .inner{max-width:1200px;margin:0 auto;padding:22px 32px 40px;display:flex
   .model{padding:16px 14px;margin:0 -6px}
   .controls,.split{grid-template-columns:1fr}
   h2{font-size:1.75rem}
-  .map .verb,.map foreignObject{display:none}
-  .map .station{font-size:24px}
-  .toc a{flex-wrap:wrap}
+    .toc a{flex-wrap:wrap}
   .toc .note{display:block;width:100%;font-size:13.5px;color:var(--ink2);line-height:1.45}
   .model svg:not(#ev-ring) text{font-size:18px}
   .model svg{overflow:visible}
@@ -190,17 +175,18 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
   <div>
     <p>The projects fit into a larger picture of feedback between a community and the institutions through which it inquires. Journals, review norms, platforms, and AI systems shape the options open to members. The choices members make produce collective dynamics, and those dynamics reshape the institutions in turn.</p>
     <p>I treat AI as an institution of this kind. Instead of modeling AI as an agent, I model it by changes to the structure of an epistemic environment.</p>
-    <ol class="toc" id="toc" aria-label="Projects, most recent first">
-      <li><a href="#mereological" data-from="30" data-to="150"><span class="t">Mereological conflict</span><span class="st">In preparation</span><span class="note">Choices that raise each member&rsquo;s expected accuracy can lower the community&rsquo;s.</span></a></li>
-      <li><a href="#wise-cascades" data-from="30" data-to="150"><span class="t">Wise cascades</span><span class="st">Complex Networks 2026</span><span class="note">How far members defer to their peers decides how reliable the community&rsquo;s cascades are.</span></a></li>
-      <li><a href="#evidential-variance" data-from="-90" data-to="150"><span class="t">The conservation of evidential variance</span><span class="st">In preparation</span><span class="note">Who pools evidence with whom decides where the variance in that evidence shows up.</span></a></li>
-      <li><a href="#modal-social" data-from="-90" data-to="150"><span class="t">Modal and social variance</span><span class="st">FEW 2026, NeurIPS 2026 workshop</span><span class="note">Overlap in members&rsquo; evidence trades disagreement for unpredictability.</span></a></li>
-      <li><a href="#sharing" data-from="30" data-to="150"><span class="t">Selective sharing</span><span class="st">FEW 2020</span><span class="note">Sharing only the evidence one thinks will help can leave a community failing together or split into entrenched camps.</span></a></li>
-      <li class="next"><a href="#human-ai" data-from="-90" data-to="270"><span class="t">Human&ndash;AI inquiry</span><span class="st">Next project</span><span class="note">Recommending systems adapt to how a community uses them, closing the loop.</span></a></li>
+    <ol class="toc" id="toc" aria-label="Projects">
+      <li><a href="#mereological"><span class="t">Mereological conflict</span><span class="st">In preparation</span><span class="note">Choices that raise each member&rsquo;s expected accuracy can lower the community&rsquo;s.</span></a></li>
+      <li><a href="#modal-social"><span class="t">Modal and social variance</span><span class="st">FEW 2026, NeurIPS 2026 workshop</span><span class="note">Overlap in members&rsquo; evidence trades disagreement for unpredictability.</span></a></li>
+      <li><a href="#evidential-variance"><span class="t">The conservation of evidential variance</span><span class="st">In preparation</span><span class="note">Who pools evidence with whom decides where the variance in that evidence shows up.</span></a></li>
+      <li><a href="#sharing"><span class="t">Selective sharing</span><span class="st">FEW 2020</span><span class="note">Sharing only the evidence one thinks will help can leave a community failing together or split into entrenched camps.</span></a></li>
+      <li><a href="#wise-cascades"><span class="t">Wise cascades</span><span class="st">Complex Networks 2026</span><span class="note">How far members defer to their peers decides how reliable the community&rsquo;s cascades are.</span></a></li>
+      <li><a href="#lanes"><span class="t">Parallel lanes</span><span class="st">Complex Networks 2026</span><span class="note">Lanes that sometimes share records make cascades locally authoritative but globally defeasible.</span></a></li>
+      <li class="next"><a href="#human-ai"><span class="t">Human&ndash;AI inquiry</span><span class="st">Next project</span><span class="note">Recommending systems adapt to how a community uses them, closing the loop.</span></a></li>
     </ol>
   </div>
-  <figure class="map">
-    <svg id="map" viewBox="-130 8 720 462" role="img" aria-label="A feedback loop: institutions and structures shape the options open to members; members' choices produce collective dynamics; collective dynamics reshape the institutions."></svg>
+  <figure class="map field">
+    <svg id="field" viewBox="0 0 640 460" role="img" aria-label="A field of points joined by faint lines, drifting, clustering and changing colour as a small model runs underneath."></svg>
   </figure>
 </section>
 
@@ -236,38 +222,41 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- Wise cascades -->
-<section class="project" id="wise-cascades" aria-labelledby="h-wc">
+<!-- Modal and social variance -->
+<section class="project" id="modal-social" aria-labelledby="h-ms">
   <div>
-    <h2 id="h-wc">Wise cascades</h2>
-    <p class="status"><span>Complex Networks 2026, Granada, December 2026</span><span>Full paper in preparation</span></p>
+    <h2 id="h-ms">Modal and social variance</h2>
+    <p class="status"><span>Presented at the Formal Epistemology Workshop, 2026</span><span>Application to populations of LLM agents at a NeurIPS 2026 workshop</span><span>Under review</span></p>
     <div class="prose">
-      <p>Information cascades, in which people set aside their own evidence and defer to those before them, are usually treated as a failure of rationality, and the wisdom of crowds as a success. I add a single parameter <i>&tau;</i> to the canonical cascade model, governing how much weight agents give to their peers&rsquo; votes. At <i>&tau;</i> = 0 the model is the wisdom of crowds model, and at <i>&tau;</i> = 1 it is the cascade model. The parameter can be read as a community&rsquo;s trust in its members&rsquo; judgments, or as its evidential standard for when to stop inquiring and defer.</p>
-      <p>At intermediate values a community still enters a cascade, though only after a longer run of independent votes, and the cascade it enters is far more likely to be right. The wise cascades theorem says that for any desired level of reliability, some <i>&tau;</i> and population size guarantee a cascade correct to that level. A community can acquire reliable authority that none of its members has, and past a certain point its members can ignore their own evidence without epistemic detriment.</p>
-      <p>The extension I am presenting at Complex Networks runs many parallel lanes of agents that sometimes communicate, so that cascades can form locally while remaining defeasible globally.</p>
+      <p>Evidence produced by a probabilistic process varies from sample to sample, and judgments formed from that evidence inherit the variation. The variance divides into social variance, the disagreement among a community&rsquo;s members, and modal variance, the unpredictability of where the community as a whole ends up. The split follows from the law of total variance, and the trade-off between modal and social variance depends on the degree of overlap between the members&rsquo; evidence. Greater overlap makes members more alike and makes the community&rsquo;s outcome less predictable.</p>
+      <p>This gives one account of why diversity in evidence is valuable to a community.</p>
     </div>
     <ul class="links">
-      <li><a href="https://seanconte.github.io/cascades-model/">Crowds and cascades model</a></li>
+      <li><a href="https://seanconte.github.io/modal-social/">Explore the models</a></li>
+      <li><a href="https://drive.google.com/file/d/1s8-_KttspHELzn0ePdBJFln4BJ9OSF8i/view?usp=sharing">Slides</a></li>
     </ul>
+    <figure class="phr" style="margin:0"><img class="shot" src="images/research-sorted-runs.jpg" alt="Sean Conte presenting a chart of sorted run outcomes" width="1050" height="703" loading="lazy"><figcaption>Photo by Alastair Norcross</figcaption></figure>
   </div>
   <div class="model">
-    <p class="cap">Fifty-one people vote in turn on a yes-or-no question. Each gets a private signal that is right with the probability set below and sees every earlier vote. Once one answer leads by <i>d*</i> votes, the weight on the crowd outweighs any private signal and everyone after follows.</p>
-    <svg id="wc-path" viewBox="0 0 640 230" role="img" aria-label="Vote lead over the sequence of voters for one run"></svg>
-    <div class="legend"><span><i class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0;vertical-align:3px"></i>independent votes</span><span><i class="sw" style="background:var(--correct);height:3px;width:14px;border-radius:0;vertical-align:3px"></i>correct cascade</span><span><i class="sw" style="background:var(--incorrect);height:3px;width:14px;border-radius:0;vertical-align:3px"></i>incorrect cascade</span></div>
-    <p class="watch">Slide <i>&tau;</i> up from 0. The band narrows, so cascades start sooner and are wrong more often. On the curves below, the majority never does better than at <i>&tau;</i> = 0, while the average member does best somewhere in between.</p>
-    <div class="controls">
-      <div class="ctl"><label for="wc-tau"><span>Weight on peers, <i>&tau;</i></span> <output id="wc-tau-out" for="wc-tau">0.20</output></label><input type="range" id="wc-tau" min="0" max="1" step="0.01" value="0.2"></div>
-      <div class="ctl"><label for="wc-q"><span>Private signal accuracy</span> <output id="wc-q-out" for="wc-q">0.60</output></label><input type="range" id="wc-q" min="0.52" max="0.8" step="0.01" value="0.6"></div>
+    <p class="cap">In each of 200 possible worlds, ten members hold 21 samples each from a coin that lands heads 55% of the time, so the community's evidence and each member's share of it stay fixed. Members then trade samples, heads for tails, so that their holdings become more similar or more different. Each member judges that heads is more likely when most of its samples are heads. Each column is one world, with its correct members at the bottom, and the worlds are sorted from worst to best.</p>
+    <svg id="ms-svg" viewBox="0 0 640 220" role="img" aria-label="Forty of two hundred possible worlds as columns of ten members, right or wrong, sorted from worst to best, with the fraction correct in all two hundred drawn as a line"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--correct);opacity:.78"></i>member judges correctly</span><span><i class="sw" style="background:var(--incorrect);opacity:.88"></i>member judges wrongly</span><span><i class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0;vertical-align:3px"></i>fraction correct, all 200 worlds</span></div>
+    <p class="watch">Trade toward similar evidence and the columns turn solid, as more worlds end with every member right or every member wrong, and the line tilts toward vertical. Trade toward different evidence and every column mixes and the line flattens. The evidence bar shows variance moving only between individual and social. The judgment bar shows it moving between social and modal.</p>
+    <div class="controls one">
+      <div class="ctl"><label for="ms-s"><span>Trading</span> <output id="ms-s-out" for="ms-s">none</output></label><input type="range" id="ms-s" min="-10" max="10" step="1" value="0" aria-describedby="ms-ends"><div id="ms-ends" class="ends"><span>toward different evidence</span><span>toward similar evidence</span></div></div>
     </div>
-    <div class="row"><button type="button" id="wc-run">Run again</button></div>
-    <dl class="readouts r2" aria-live="polite">
-      <div><dt>Lead that starts a cascade, <i>d*</i></dt><dd id="wc-d"></dd></div>
-      <div><dt>Chance a cascade is correct</dt><dd id="wc-gr"></dd></div>
-      <div><dt>Average member accuracy</dt><dd id="wc-mem"></dd></div>
-      <div><dt>Chance the majority is correct</dt><dd id="wc-maj"></dd></div>
-    </dl>
-    <svg id="wc-curve" viewBox="0 0 640 200" role="img" aria-label="Member accuracy and majority accuracy across values of tau" style="margin-top:14px"></svg>
-    <p class="note">Computed exactly across the whole range of <i>&tau;</i>.</p>
+    <div class="vbar" aria-live="polite">
+      <div class="lab"><span>Variance in the evidence</span><span id="ms-xtot"></span></div>
+      <div class="track"><div class="sg" id="ms-xiv" style="background:var(--iv)"></div><div class="sg" id="ms-xsv" style="background:var(--sv)"></div><div class="sg" id="ms-xmv" style="background:var(--mv)"></div></div>
+      <div class="keys"><span><i class="sw" style="background:var(--iv)"></i>Individual <b id="ms-xiv-t"></b></span><span><i class="sw" style="background:var(--sv)"></i>Social <b id="ms-xsv-t"></b></span><span><i class="sw" style="background:var(--mv)"></i>Modal <b id="ms-xmv-t"></b></span></div>
+    </div>
+    <div class="vbar" aria-live="polite">
+      <div class="lab"><span>Variance in the members&rsquo; judgments</span><span id="ms-jtot"></span></div>
+      <div class="track"><div class="sg" id="ms-jsv" style="background:var(--sv)"></div><div class="sg" id="ms-jmv" style="background:var(--mv)"></div></div>
+      <div class="keys"><span><i class="sw" style="background:var(--sv)"></i>Social <b id="ms-jsv-t"></b></span><span><i class="sw" style="background:var(--mv)"></i>Modal <b id="ms-jmv-t"></b></span></div>
+    </div>
+    <p class="note">Both bars are drawn to the same scale, where a full bar is 0.25, the largest variance a yes-or-no quantity can have.</p>
+    <div class="row"><button type="button" id="ms-new">Draw new worlds</button></div>
   </div>
 </section>
 
@@ -286,9 +275,11 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
     </ul>
   </div>
   <div class="model">
-    <p class="cap">Twelve members on a ring run trials of a coin that lands heads 60% of the time and pool their results with their neighbors. Each circle shows a member&rsquo;s pooled estimate in one run. The bar splits the variance of all pooled evidence across 400 simulated runs.</p>
-    <div class="split">
-      <svg id="ev-ring" viewBox="0 0 300 300" role="img" aria-label="Ring network of twelve members with their pooled estimates"></svg>
+    <p class="cap">Twelve members on a ring run trials of a coin that lands heads 60% of the time and pool their results with their neighbors. The block shows eight possible worlds, one per row, with the ring&rsquo;s world in front. Each stack is a member&rsquo;s pooled samples, heads below tails, and its top shows which way the member judges. Drag to turn the block; seen from straight above, it is a grid of judgments like the one in the previous section. The bar splits the variance of all pooled evidence across 400 simulated runs.</p>
+    <svg id="ev-cube" viewBox="0 0 640 330" role="img" aria-label="The pooled evidence of twelve members in eight possible worlds, drawn as stacks of heads and tails; drag to turn it" style="touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none"></svg>
+    <div class="legend"><span><i class="sw" style="background:#33414A"></i>heads</span><span><i class="sw" style="background:#D9E0DE"></i>tails</span><span><i class="sw" style="background:var(--correct)"></i>top: judges heads more likely</span><span><i class="sw" style="background:var(--incorrect)"></i>top: judges tails more likely</span></div>
+    <div class="split" style="margin-top:12px">
+      <svg id="ev-ring" viewBox="0 0 300 300" role="img" aria-label="Ring network of twelve members with their pooled estimates in the front row's world"></svg>
       <dl class="readouts" style="border-top:0;margin-top:0;padding-top:0;grid-template-columns:1fr">
         <div><dt>Individual variance</dt><dd id="ev-iv"></dd></div>
         <div><dt>Social variance</dt><dd id="ev-sv"></dd></div>
@@ -300,49 +291,12 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <div class="track"><div class="sg" id="ev-b-iv" style="background:var(--iv)"></div><div class="sg" id="ev-b-sv" style="background:var(--sv)"></div><div class="sg" id="ev-b-mv" style="background:var(--mv)"></div></div>
       <div class="keys"><span><i class="sw" style="background:var(--iv)"></i>Individual</span><span><i class="sw" style="background:var(--sv)"></i>Social</span><span><i class="sw" style="background:var(--mv)"></i>Modal</span></div>
     </div>
-    <p class="watch">Add neighbors and watch the estimates on the ring converge as social variance turns into individual variance. Add trials per member and both social and modal variance shrink. The total never moves.</p>
+    <p class="watch">Add neighbors and the stacks in a row level out while each stack stays a mix of heads and tails: social variance turns into individual variance. Add trials per member and the rows level out too, so social and modal variance shrink. The total never moves.</p>
     <div class="controls">
       <div class="ctl"><label for="ev-n"><span>Trials per member</span> <output id="ev-n-out" for="ev-n">5</output></label><input type="range" id="ev-n" min="1" max="30" step="1" value="5"></div>
       <div class="ctl"><label for="ev-d"><span>Neighbors heard from</span> <output id="ev-d-out" for="ev-d">2</output></label><input type="range" id="ev-d" min="0" max="6" step="1" value="1"></div>
     </div>
     <div class="row"><button type="button" id="ev-new">Draw new evidence</button></div>
-  </div>
-</section>
-
-<!-- Modal and social variance -->
-<section class="project" id="modal-social" aria-labelledby="h-ms">
-  <div>
-    <h2 id="h-ms">Modal and social variance</h2>
-    <p class="status"><span>Presented at the Formal Epistemology Workshop, 2026</span><span>Application to populations of LLM agents at a NeurIPS 2026 workshop</span><span>Under review</span></p>
-    <div class="prose">
-      <p>Evidence produced by a probabilistic process varies from sample to sample, and judgments formed from that evidence inherit the variation. The variance divides into social variance, the disagreement among a community&rsquo;s members, and modal variance, the unpredictability of where the community as a whole ends up. The split follows from the law of total variance, and the trade-off between modal and social variance depends on the degree of overlap between the members&rsquo; evidence. Greater overlap makes members more alike and makes the community&rsquo;s outcome less predictable.</p>
-      <p>This gives one account of why diversity in evidence is valuable to a community.</p>
-    </div>
-    <ul class="links">
-      <li><a href="https://seanconte.github.io/modal-social/">Explore the models</a></li>
-      <li><a href="https://drive.google.com/file/d/1s8-_KttspHELzn0ePdBJFln4BJ9OSF8i/view?usp=sharing">Slides</a></li>
-    </ul>
-    <figure class="phr" style="margin:0"><img class="shot" src="images/research-sorted-runs.jpg" alt="Sean Conte presenting a chart of sorted run outcomes" width="1050" height="703" loading="lazy"><figcaption>Photo by Alastair Norcross</figcaption></figure>
-  </div>
-  <div class="model">
-    <p class="cap">In each of 200 possible worlds, ten members hold 21 samples each from a coin that lands heads 55% of the time, so the community's evidence and each member's share of it stay fixed. Members then trade samples, heads for tails, so that their holdings become more similar or more different. Each member judges that heads is more likely when most of its samples are heads. The line shows the fraction of members who judge correctly in each world, with the worlds sorted from worst to best.</p>
-    <svg id="ms-svg" viewBox="0 0 640 250" role="img" aria-label="Fraction of members judging correctly in each of 200 worlds, sorted"></svg>
-    <p class="watch">Trade toward similar evidence and the line tilts toward vertical, as more worlds end with every member right or every member wrong. Trade toward different evidence and it flattens. The evidence bar shows variance moving only between individual and social. The judgment bar shows it moving between social and modal.</p>
-    <div class="controls one">
-      <div class="ctl"><label for="ms-s"><span>Trading</span> <output id="ms-s-out" for="ms-s">none</output></label><input type="range" id="ms-s" min="-10" max="10" step="1" value="0" aria-describedby="ms-ends"><div id="ms-ends" class="ends"><span>toward different evidence</span><span>toward similar evidence</span></div></div>
-    </div>
-    <div class="vbar" aria-live="polite">
-      <div class="lab"><span>Variance in the evidence</span><span id="ms-xtot"></span></div>
-      <div class="track"><div class="sg" id="ms-xiv" style="background:var(--iv)"></div><div class="sg" id="ms-xsv" style="background:var(--sv)"></div><div class="sg" id="ms-xmv" style="background:var(--mv)"></div></div>
-      <div class="keys"><span><i class="sw" style="background:var(--iv)"></i>Individual <b id="ms-xiv-t"></b></span><span><i class="sw" style="background:var(--sv)"></i>Social <b id="ms-xsv-t"></b></span><span><i class="sw" style="background:var(--mv)"></i>Modal <b id="ms-xmv-t"></b></span></div>
-    </div>
-    <div class="vbar" aria-live="polite">
-      <div class="lab"><span>Variance in the members&rsquo; judgments</span><span id="ms-jtot"></span></div>
-      <div class="track"><div class="sg" id="ms-jsv" style="background:var(--sv)"></div><div class="sg" id="ms-jmv" style="background:var(--mv)"></div></div>
-      <div class="keys"><span><i class="sw" style="background:var(--sv)"></i>Social <b id="ms-jsv-t"></b></span><span><i class="sw" style="background:var(--mv)"></i>Modal <b id="ms-jmv-t"></b></span></div>
-    </div>
-    <p class="note">Both bars are drawn to the same scale, where a full bar is 0.25, the largest variance a yes-or-no quantity can have.</p>
-    <div class="row"><button type="button" id="ms-new">Draw new worlds</button></div>
   </div>
 </section>
 
@@ -365,27 +319,91 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <div class="ctl"><label for="sh-d"><span>Connectivity, neighbors each lab hears from</span> <output id="sh-d-out" for="sh-d">4</output></label><input type="range" id="sh-d" min="1" max="6" step="1" value="2"></div>
       <div class="ctl"><label for="sh-k"><span>Labs that share selectively</span> <output id="sh-k-out" for="sh-k">11 of 12</output></label><input type="range" id="sh-k" min="0" max="12" step="1" value="11"></div>
     </div>
-    <p class="watch">This is the trade between social and modal variance from above, pushed to extremes. With sparse connections, labs split into camps that entrench on opposite answers, which is social variance. Raise the connectivity and group-think becomes more likely; when the community fails together in some runs and not others, that is modal variance. Selective sharing has little effect until most labs do it.</p>
-    <dl class="readouts" aria-live="polite">
-      <div><dt>Runs where every lab ends up right</dt><dd id="sh-cr"></dd></div>
-      <div><dt>Runs that split into camps</dt><dd id="sh-cs"></dd></div>
-      <div><dt>Runs where every lab ends up wrong</dt><dd id="sh-cw"></dd></div>
-    </dl>
+    <p class="watch">This is the trade between social and modal variance from above, pushed to extremes. With sparse connections, many histories end with the labs split into camps that entrench on opposite answers, which is social variance. Raise the connectivity and more histories end in group-think, with every lab right in some and every lab wrong in others, which is modal variance. Selective sharing has little effect until most labs do it.</p>
+    <svg id="sh-fan" viewBox="0 0 640 240" role="img" aria-label="One hundred twenty possible histories of the labs' average credence over sixty rounds, coloured by how each ends, with one history highlighted"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--correct)"></i>every lab right</span><span><i class="sw" style="background:var(--sv)"></i>split into camps</span><span><i class="sw" style="background:var(--incorrect)"></i>every lab wrong</span><span><i class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0;vertical-align:3px"></i>the history followed below</span></div>
+    <p class="note" id="sh-tally" aria-live="polite" style="margin-top:4px"></p>
+    <p class="note" style="margin-top:20px">The labs themselves in the highlighted history (select any line above to follow it instead). Each circle is a lab, shaded by its credence that B is better, and the dots are the batches it reports to its neighbors.</p>
+    <svg id="sh-ring" viewBox="0 0 640 300" role="img" aria-label="The twelve labs on their ring replaying the highlighted history, with reported batches traveling to neighbors" style="margin-top:4px"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--correct);border-radius:50%"></i>leans toward the right answer</span><span><i class="sw" style="background:var(--incorrect);border-radius:50%"></i>leans toward B</span><span><i class="sw" style="background:none;border:1px dashed var(--ink3);border-radius:50%"></i>shares selectively</span><span><i class="sw" style="background:var(--incorrect);width:6px;height:6px;border-radius:50%;vertical-align:2px"></i><i class="sw" style="background:var(--correct);width:6px;height:6px;border-radius:50%;vertical-align:2px"></i>reported batch for or against B</span></div>
+    <div class="row"><button type="button" id="sh-replay">Replay</button></div>
     <div class="vbar" aria-live="polite">
-      <div class="lab"><span>Variance in final judgments across the 120 runs</span><span id="sh-vtot"></span></div>
+      <div class="lab"><span>Variance in final judgments across the 120 histories</span><span id="sh-vtot"></span></div>
       <div class="track"><div class="sg" id="sh-sv" style="background:var(--sv)"></div><div class="sg" id="sh-mv" style="background:var(--mv)"></div></div>
       <div class="keys"><span><i class="sw" style="background:var(--sv)"></i>Social, splits within a run <b id="sh-sv-t"></b></span><span><i class="sw" style="background:var(--mv)"></i>Modal, differences between runs <b id="sh-mv-t"></b></span></div>
     </div>
-    <p class="note" style="margin-top:22px">One run, with the labs in ring order:</p>
-    <svg id="sh-grid" viewBox="0 0 640 236" role="img" aria-label="Grid of each lab's batches over sixty rounds, reported or withheld, with each lab's final credence" style="margin-top:6px"></svg>
-    <div class="legend"><span><i class="sw" style="background:var(--ink3);border-radius:50%;width:7px;height:7px"></i>selective lab</span><span><i class="sw" style="background:var(--ink)"></i>reported, favors B</span><span><i class="sw" style="background:#C9D1D3"></i>reported, against B</span><span><i class="sw" style="background:none;border:1px solid var(--ink3)"></i>run but not reported</span><span><i class="sw" style="background:var(--mv)"></i>credence that B is better</span></div>
+    <p class="note" style="margin-top:22px">In the highlighted history, the success rate in what labs reported against everything they ran:</p>
     <svg id="sh-curve" viewBox="0 0 640 158" role="img" aria-label="Success rate in reported batches compared with all batches run" style="margin-top:14px"></svg>
     <dl class="readouts" aria-live="polite">
-      <div><dt>Labs in this run that end up believing B is better</dt><dd id="sh-bel"></dd></div>
+      <div><dt>Labs in this history that end up believing B is better</dt><dd id="sh-bel"></dd></div>
       <div><dt>Gap between what was reported and what was observed</dt><dd id="sh-gap"></dd></div>
       <div><dt>Equivalent fabrication</dt><dd id="sh-fab"></dd></div>
     </dl>
-    <div class="row"><button type="button" id="sh-run">New run</button></div>
+    <div class="row"><button type="button" id="sh-run">Draw other histories</button></div>
+  </div>
+</section>
+
+<!-- Wise cascades -->
+<section class="project" id="wise-cascades" aria-labelledby="h-wc">
+  <div>
+    <h2 id="h-wc">Wise cascades</h2>
+    <p class="status"><span>Complex Networks 2026, Granada, December 2026</span><span>Full paper in preparation</span></p>
+    <div class="prose">
+      <p>Information cascades, in which people set aside their own evidence and defer to those before them, are usually treated as a failure of rationality, and the wisdom of crowds as a success. I add a single parameter <i>&tau;</i> to the canonical cascade model, governing how much weight agents give to their peers&rsquo; votes. At <i>&tau;</i> = 0 the model is the wisdom of crowds model, and at <i>&tau;</i> = 1 it is the cascade model. The parameter can be read as a community&rsquo;s trust in its members&rsquo; judgments, or as its evidential standard for when to stop inquiring and defer.</p>
+      <p>At intermediate values a community still enters a cascade, though only after a longer run of independent votes, and the cascade it enters is far more likely to be right. The wise cascades theorem says that for any desired level of reliability, some <i>&tau;</i> and population size guarantee a cascade correct to that level. A community can acquire reliable authority that none of its members has, and past a certain point its members can ignore their own evidence without epistemic detriment.</p>
+      <p>The extension I presented at Complex Networks, to parallel lanes of agents that sometimes communicate, is described below.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://seanconte.github.io/cascades-model/">Crowds and cascades model</a></li>
+    </ul>
+  </div>
+  <div class="model">
+    <p class="cap">Forty possible histories of the same vote. Fifty-one people vote in turn on a yes-or-no question. Each gets a private signal that is right 60% of the time and sees every earlier vote. Once one answer leads by <i>d*</i> votes, the weight on the crowd outweighs any private signal and everyone after follows. Each line is the running lead of the correct answer in one history.</p>
+    <svg id="wc-path" viewBox="0 0 640 250" role="img" aria-label="Vote lead over the sequence of voters in forty possible histories, with where each ends"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0;vertical-align:3px"></i>independent votes</span><span><i class="sw" style="background:var(--correct);height:3px;width:14px;border-radius:0;vertical-align:3px"></i>correct cascade</span><span><i class="sw" style="background:var(--incorrect);height:3px;width:14px;border-radius:0;vertical-align:3px"></i>incorrect cascade</span></div>
+    <p class="note" id="wc-tally" aria-live="polite" style="margin-top:4px"></p>
+    <p class="watch">Slide <i>&tau;</i> up from 0. The band narrows, so the histories lock into cascades sooner and more of them lock onto the wrong answer. Each history keeps the same private signals as the slider moves. On the curves below, the majority never does better than at <i>&tau;</i> = 0, while the average member does best somewhere in between.</p>
+    <div class="controls one">
+      <div class="ctl"><label for="wc-tau"><span>Weight on peers, <i>&tau;</i></span> <output id="wc-tau-out" for="wc-tau">0.20</output></label><input type="range" id="wc-tau" min="0" max="1" step="0.01" value="0.2"></div>
+    </div>
+    <div class="row"><button type="button" id="wc-run">Draw other histories</button></div>
+    <dl class="readouts r2" aria-live="polite">
+      <div><dt>Lead that starts a cascade, <i>d*</i></dt><dd id="wc-d"></dd></div>
+      <div><dt>Chance a cascade is correct</dt><dd id="wc-gr"></dd></div>
+      <div><dt>Average member accuracy</dt><dd id="wc-mem"></dd></div>
+      <div><dt>Chance the majority is correct</dt><dd id="wc-maj"></dd></div>
+    </dl>
+    <svg id="wc-curve" viewBox="0 0 640 200" role="img" aria-label="Member accuracy and majority accuracy across values of tau" style="margin-top:14px"></svg>
+    <p class="note">Computed exactly across the whole range of <i>&tau;</i>.</p>
+  </div>
+</section>
+
+<!-- Parallel lanes -->
+<section class="project" id="lanes" aria-labelledby="h-ln">
+  <div>
+    <h2 id="h-ln">Parallel lanes</h2>
+    <p class="status"><span>Presented at Complex Networks 2026</span><span>Paper in preparation</span></p>
+    <div class="prose">
+      <p>A single sequence isolates the mechanism by which reliable cascades emerge. But communities often consist of several sequences that run side by side and occasionally exchange information, and the emergent behavior of one sequence can then interact with that of another. In this extension each lane is a forward chain, and the agent at a given position also hears from the agents one position back in the neighboring lanes whenever a link is present. What passes along a link is a record: the private signals revealed upstream, counted once however many paths they arrive by. An agent whose record already settles the question defers and keeps their own signal private.</p>
+      <p>When two lanes in opposing cascades meet, their records cancel, and the agents after them are back to weighing their own evidence. A cascade can thus be locally authoritative but globally defeasible. Links can also make things worse, even links that carry only correct evidence, because a link can change who reveals their signal. And early on, cross-links reproduce the mereological conflict: each lane becomes more reliable while the lanes&rsquo; failures fall in the same worlds.</p>
+    </div>
+  </div>
+  <div class="model">
+    <p class="cap">Nine lanes of 21 agents each. Every agent gets a private signal that is right 60% of the time and defers once its record leads by two. Each forward diagonal between neighboring lanes is present with the probability set below. One possible world is drawn on top; the grid below shows the agents at the chosen position in forty worlds.</p>
+    <svg id="ln-fabric" viewBox="0 0 640 300" role="img" aria-label="Nine lanes of agents with their votes, deferrals and cross-links in one world"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--correct);opacity:.85;border-radius:50%"></i>correct vote</span><span><i class="sw" style="background:var(--incorrect);opacity:.88;border-radius:50%"></i>incorrect vote</span><span><i class="sw" style="background:none;border:1.3px dashed var(--ink2);border-radius:50%"></i>deferred, signal kept private</span><span><i class="sw" style="background:var(--ink);width:5px;height:5px;border-radius:50%;vertical-align:2px"></i>private signal, if incorrect</span></div>
+    <svg id="ln-grid" viewBox="0 0 640 196" role="img" aria-label="Votes of the nine lanes and their majority at the chosen position in forty worlds" style="margin-top:14px"></svg>
+    <p class="watch">At position 7, raise the link probability. Each lane gets better, while their red cells line up in the same worlds and the majority gets worse. Move to a later position and the links help both.</p>
+    <div class="controls">
+      <div class="ctl"><label for="ln-p"><span>Cross-link probability</span> <output id="ln-p-out" for="ln-p">0.50</output></label><input type="range" id="ln-p" min="0" max="1" step="0.05" value="0.5"></div>
+      <div class="ctl"><label for="ln-c"><span>Position read</span> <output id="ln-c-out" for="ln-c">7</output></label><input type="range" id="ln-c" min="1" max="21" step="1" value="7"></div>
+    </div>
+    <dl class="readouts r2" aria-live="polite">
+      <div><dt>Average lane correct</dt><dd id="ln-lane"></dd></div>
+      <div><dt>Chance the majority is correct</dt><dd id="ln-maj"></dd></div>
+    </dl>
+    <p class="note">Estimated from 1,200 worlds. Every link probability uses the same signals and link draws, so raising it only adds links.</p>
+    <div class="row"><button type="button" id="ln-next">Show another world</button></div>
   </div>
 </section>
 
@@ -449,61 +467,101 @@ function C(name){return css.getPropertyValue(name).trim();}
 var COL={ink:C("--ink"),ink2:C("--ink2"),ink3:C("--ink3"),line:C("--line"),wash:C("--wash"),correct:C("--correct"),incorrect:C("--incorrect"),iv:C("--iv"),sv:C("--sv"),mv:C("--mv"),paper:C("--paper")};
 function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-anchor":anchor||"middle","font-size":size||12,fill:fill||COL.ink2},g,t);}
 
-/* ---------- the loop ---------- */
+/* ---------- the field ----------
+   A small running model with several independent parts, each drawn on its own channel:
+     across        a member's credence on one question
+     up and down   its credence on a second, unrelated question
+     hue           a trait that drifts toward the shared source a member uses and toward
+                   its neighbours' hues; the nearest source is the one it draws evidence from
+     saturation    how confident the member is overall
+     size          how many ties it has
+     tie strength  how much members currently weigh one another
+     moving dots   a sample of the messages members are taking into account
+   The truths, the share of evidence that comes from the sources, the weight on peers, the
+   number of ties, how strongly ties sort by agreement, how readily members take on their
+   neighbours' hues, and where each source sits on the colour wheel all drift on unrelated
+   slow cycles. Nothing is scripted. Press and hold to run it ten times faster. */
 (function(){
-  var svg=$("map"),cx=230,cy=235,R=185;
-  function pt(deg,r){var a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
-  function arcPath(a0,a1,r){var s0=pt(a0,r),e=pt(a1,r),large=(a1-a0)>180?1:0;return "M"+s0[0].toFixed(2)+","+s0[1].toFixed(2)+" A"+r+","+r+" 0 "+large+" 1 "+e[0].toFixed(2)+","+e[1].toFixed(2);}
-  var circ=2*Math.PI*R;
-  S("path",{d:arcPath(-90,89.99,R)+" "+arcPath(90,269.99,R).replace("M","L"),"class":"base draw",style:"--len:"+circ.toFixed(1)},svg);
-  var hl=S("path",{d:"","class":"hl",opacity:0},svg);
-  [-30,90,210].forEach(function(mid){
-    var m=pt(mid,R),t=(mid+90)*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),nx=-uy,ny=ux,sz=7.5;
-    var tip=[m[0]+ux*sz*0.6,m[1]+uy*sz*0.6],b1=[m[0]-ux*sz*0.6+nx*sz*0.8,m[1]-uy*sz*0.6+ny*sz*0.8],b2=[m[0]-ux*sz*0.6-nx*sz*0.8,m[1]-uy*sz*0.6-ny*sz*0.8];
-    S("path",{d:"M"+b1+" L"+tip+" L"+b2,"class":"chev late"},svg);
-  });
-  var g=S("g",{"class":"late"},svg);
-  [[-90],[30],[150]].forEach(function(a){var d=pt(a[0],R);S("circle",{cx:d[0],cy:d[1],r:6.5,fill:COL.ink},g);});
-  S("text",{x:cx,y:cy-R+58,"text-anchor":"middle","class":"station"},g,"Institutions and structures");
-  S("text",{x:cx,y:cy-R+79,"text-anchor":"middle","class":"station-sub"},g,"journals, review norms, platforms, AI");
-  var lr=pt(30,R-60),ll=pt(150,R-60);
-  S("text",{x:lr[0]-6,y:lr[1]-6,"text-anchor":"middle","class":"station"},g,"Members’");
-  S("text",{x:lr[0]-6,y:lr[1]+19,"text-anchor":"middle","class":"station"},g,"choices");
-  S("text",{x:ll[0]+6,y:ll[1]-6,"text-anchor":"middle","class":"station"},g,"Collective");
-  S("text",{x:ll[0]+6,y:ll[1]+19,"text-anchor":"middle","class":"station"},g,"dynamics");
-  var v1=pt(-30,R+18),v3=pt(210,R+18),v2=pt(90,R+30);
-  S("text",{x:v1[0],y:v1[1]-4,"text-anchor":"start","class":"verb"},g,"shape the options");
-  S("text",{x:v1[0]+8,y:v1[1]+15,"text-anchor":"start","class":"verb"},g,"open to members");
-  S("text",{x:v2[0],y:v2[1],"text-anchor":"middle","class":"verb"},g,"produce");
-  S("text",{x:v3[0],y:v3[1]+4,"text-anchor":"end","class":"verb"},g,"reshape");
-  var fo=S("foreignObject",{x:cx-112,y:cy-82,width:224,height:132,"class":"late"},svg);
-  var note=document.createElement("div");note.className="mapnote prompt";fo.appendChild(note);
-  function prompt(){note.className="mapnote prompt";note.innerHTML="<span>Point to a project in the list to see the part of the loop it studies.</span>";hl.setAttribute("opacity",0);}
-  prompt();
-  var links=[].slice.call(document.querySelectorAll("#toc a"));
-  function light(a){
-    var from=+a.getAttribute("data-from"),to=+a.getAttribute("data-to");
-    var d=(to-from>=359)?arcPath(-90,89.99,R)+" "+arcPath(90,269.99,R).replace("M","L"):arcPath(from,to,R);
-    hl.setAttribute("d",d);
-    var len=(to-from)*Math.PI/180*R;
-    if(!reduceMotion){hl.style.transition="none";hl.style.strokeDasharray=len;hl.style.strokeDashoffset=len;hl.getBoundingClientRect();hl.style.transition="stroke-dashoffset .45s ease";hl.style.strokeDashoffset=0;}
-    hl.setAttribute("opacity",1);
-    note.className="mapnote";
-    note.innerHTML="<b>"+a.querySelector(".t").textContent+"</b><span>"+a.querySelector(".note").textContent+"</span>";
-    links.forEach(function(l){l.classList.toggle("lit",l===a);});
-  }
-  links.forEach(function(a){
-    a.addEventListener("mouseenter",function(){light(a);});
-    a.addEventListener("focus",function(){light(a);});
-  });
-  $("toc").addEventListener("mouseleave",function(){if(!$("toc").contains(document.activeElement)){prompt();links.forEach(function(l){l.classList.remove("lit");});}});
-  $("toc").addEventListener("focusout",function(e){if(!$("toc").contains(e.relatedTarget)){prompt();links.forEach(function(l){l.classList.remove("lit");});}});
-  var narrow=window.matchMedia("(max-width:620px)");
-  function fit(){svg.setAttribute("viewBox",narrow.matches?(cx-R-16)+" "+(cy-R-16)+" "+(2*R+32)+" "+(2*R+32):"-130 8 720 462");}
-  fit();if(narrow.addEventListener)narrow.addEventListener("change",fit);
+  var NS="http://www.w3.org/2000/svg",svg=$("field"),VW=640,VH=460;
+  var r=rngFrom((Date.now()%100000)|0),rn=randnFrom(r);
+  /* the model runs in small time steps: evidence arrives at a steady rate, old evidence fades */
+  var N=170,K=4,RATE=6,LR=Math.log(0.55/0.45),FADE=0.15,STEP=0.05,agents=[],adj=[],t=0;
+  function tie(i,j){if(i===j||adj[i].has(j))return;adj[i].add(j);adj[j].add(i);}
+  function cut(i,j){adj[i].delete(j);adj[j].delete(i);}
+  function wave(T,ph){return Math.sin(t/T*6.2832+ph);}
+  function hd(a,b){var d=((b-a)%360+540)%360-180;return d;}
+  function centers(){var rot=t/420*360;return [0,1,2,3].map(function(k){return (k*90+rot+75*wave([113,167,229,311][k],k*1.9)+720)%360;});}
+  function settings(){return {p1:0.5+0.09*wave(97,0),p2:0.5+0.09*wave(149,1.7),share:0.5+0.47*wave(173,0.6),tau:0.5+0.45*wave(211,1.3),
+    deg:2+3*(1+wave(137,2.1)),sort:0.5*(1+wave(257,0.4)),conform:0.5*(1+wave(191,3.0)),c:centers()};}
+  function nearest(h,c){var b=0,bd=999;for(var k=0;k<K;k++){var d=Math.abs(hd(h,c[k]));if(d<bd){bd=d;b=k;}}return b;}
+  for(var i=0;i<N;i++){agents.push({L1:rn()*0.8,L2:rn()*0.8,h:r()*360});adj.push(new Set());}
+  for(var i2=0;i2<N;i2++)for(var k0=0;k0<2;k0++)tie(i2,Math.floor(r()*N));
+  function ev(p){var mu=LR*RATE*(2*p-1)*STEP,sd=LR*Math.sqrt(RATE*4*p*(1-p)*STEP);return mu+sd*rn();}
+  function dist(a,b){var d1=a.L1-b.L1,d2=a.L2-b.L2;return d1*d1+d2*d2;}
+  var outbox=[];
+  function step(){var s=settings(),b1=[],b2=[],k,i,keep=Math.exp(-FADE*STEP);
+    for(k=0;k<K;k++){b1.push(ev(s.p1));b2.push(ev(s.p2));}
+    var n1=[],n2=[],nh=[],w=Math.sqrt(s.share),wp=Math.sqrt(1-s.share);
+    for(i=0;i<N;i++){var A=agents[i],src=nearest(A.h,s.c),e1=w*b1[src]+wp*ev(s.p1),e2=w*b2[src]+wp*ev(s.p2),q1=0,q2=0,qh=0,n=adj[i].size;
+      if(n){adj[i].forEach(function(j){var B=agents[j];q1+=B.L1-A.L1;q2+=B.L2-A.L2;qh+=hd(A.h,B.h);if(r()<0.009)outbox.push([j,i]);});
+        q1*=s.tau*0.5*STEP/n;q2*=s.tau*0.5*STEP/n;qh*=0.15*s.conform*STEP/n;}
+      n1.push((A.L1+e1+q1)*keep);n2.push((A.L2+e2+q2)*keep);nh.push(A.h+qh+0.06*(1-s.conform)*STEP*hd(A.h,s.c[src])+rn()*1.3*Math.sqrt(STEP));}
+    for(i=0;i<N;i++){agents[i].L1=n1[i];agents[i].L2=n2[i];agents[i].h=(nh[i]+360)%360;}
+    var m=0;for(i=0;i<N;i++)m+=adj[i].size;m/=N;
+    i=Math.floor(r()*N);var A2=agents[i];
+    if(m<s.deg){var best=Math.floor(r()*N);if(r()<s.sort)for(var c=0;c<8;c++){var cand=Math.floor(r()*N);if(dist(agents[cand],A2)<dist(agents[best],A2))best=cand;}tie(i,best);}
+    else if(adj[i].size){var arr=Array.from(adj[i]),pick=arr[Math.floor(r()*arr.length)];
+      if(r()<s.sort)arr.forEach(function(j){if(dist(agents[j],A2)>dist(agents[pick],A2))pick=j;});cut(i,pick);}
+    for(i=0;i<N;i++)if(r()<0.0065*STEP){Array.from(adj[i]).forEach(function(j){cut(i,j);});var B=agents[i];B.L1=rn()*0.6;B.L2=rn()*0.6;B.h=r()*360;B.fresh=1;tie(i,Math.floor(r()*N));tie(i,Math.floor(r()*N));}
+    t+=STEP;return s;}
+  /* drawing: each point follows its member with a damped spring, so motion is continuous
+     and nothing jumps from one step to the next */
+  function px(L){return 34+(VW-68)/(1+Math.exp(-L/1.0));}
+  function py(L){return VH-30-(VH-60)/(1+Math.exp(-L/1.0));}
+  var gT=document.createElementNS(NS,"g"),gM=document.createElementNS(NS,"g"),gN=document.createElementNS(NS,"g");[gT,gM,gN].forEach(function(g){svg.appendChild(g);});
+  agents.forEach(function(a){a.el=document.createElementNS(NS,"circle");gN.appendChild(a.el);a.rad=3;a.op=1;});
+  var ties=new Map(),msgs=[],S0=settings(),tauShown=S0.tau,W=3.2;
+  function hsl(h,s,l){return "hsl("+h.toFixed(1)+","+s.toFixed(1)+"%,"+l.toFixed(1)+"%)";}
+  function place(a){a.x=px(a.L1);a.y=py(a.L2);a.hue=a.h;a.conf=Math.min(1,(Math.abs(a.L1)+Math.abs(a.L2))/2.6);a.vx=a.vy=a.vh=a.vc=0;}
+  function advance(){S0=step();agents.forEach(function(a){if(a.fresh){a.fresh=0;place(a);a.op=0;}});
+    outbox.forEach(function(m){if(msgs.length<160)msgs.push({a:m[0],b:m[1],u:0});});outbox.length=0;}
+  function spring(a,dt){var n=Math.max(1,Math.ceil(dt*W/0.25)),h=dt/n,tx=px(a.L1),ty=py(a.L2),th=a.hue+hd(a.hue,a.h),tc=Math.min(1,(Math.abs(a.L1)+Math.abs(a.L2))/2.6);
+    for(var s=0;s<n;s++){a.vx+=(W*W*(tx-a.x)-2*W*a.vx)*h;a.vy+=(W*W*(ty-a.y)-2*W*a.vy)*h;a.vh+=(W*W*(th-a.hue)-2*W*a.vh)*h;a.vc+=(W*W*(tc-a.conf)-2*W*a.vc)*h;
+      a.x+=a.vx*h;a.y+=a.vy*h;a.hue+=a.vh*h;a.conf+=a.vc*h;}a.hue=(a.hue%360+360)%360;}
+  function draw(dt){var i;
+    agents.forEach(function(a,i){if(dt>0)spring(a,dt);a.rad+=((1.8+Math.min(5,0.6*adj[i].size))-a.rad)*Math.min(1,dt*0.6);a.op=Math.min(1,a.op+dt*0.4);});
+    var seen={};
+    for(i=0;i<N;i++)adj[i].forEach(function(j){if(j<i)return;var key=i*1000+j;seen[key]=1;if(!ties.has(key)){var el=document.createElementNS(NS,"line");el.setAttribute("stroke-width","0.7");gT.appendChild(el);ties.set(key,{i:i,j:j,a:0,el:el});}});
+    tauShown+=(S0.tau-tauShown)*Math.min(1,dt*0.5);var ta=0.08+0.3*tauShown;
+    ties.forEach(function(e,key){e.a+=((seen[key]?1:0)-e.a)*Math.min(1,dt*0.6);if(!seen[key]&&e.a<0.02){gT.removeChild(e.el);ties.delete(key);return;}
+      var A=agents[e.i],B=agents[e.j],el=e.el;el.setAttribute("x1",A.x.toFixed(1));el.setAttribute("y1",A.y.toFixed(1));el.setAttribute("x2",B.x.toFixed(1));el.setAttribute("y2",B.y.toFixed(1));
+      el.setAttribute("stroke",hsl(A.hue+hd(A.hue,B.hue)/2,24,62));el.setAttribute("stroke-opacity",(ta*e.a*Math.min(A.op,B.op)).toFixed(3));});
+    while(gM.childNodes.length<msgs.length){var c=document.createElementNS(NS,"circle");c.setAttribute("r","1.7");gM.appendChild(c);}
+    for(i=msgs.length-1;i>=0;i--){msgs[i].u+=dt/1.6;if(msgs[i].u>=1||!adj[msgs[i].a].has(msgs[i].b))msgs.splice(i,1);}
+    for(i=0;i<gM.childNodes.length;i++){var el=gM.childNodes[i],m=msgs[i];if(!m){el.setAttribute("fill-opacity","0");continue;}
+      var A=agents[m.a],B=agents[m.b],uu=m.u*m.u*(3-2*m.u);el.setAttribute("cx",(A.x+(B.x-A.x)*uu).toFixed(1));el.setAttribute("cy",(A.y+(B.y-A.y)*uu).toFixed(1));
+      el.setAttribute("fill",hsl(A.hue,48,50));el.setAttribute("fill-opacity",(0.8*Math.sin(Math.PI*m.u)).toFixed(2));}
+    agents.forEach(function(a){var el=a.el,cf=Math.max(0,Math.min(1,a.conf));el.setAttribute("cx",a.x.toFixed(1));el.setAttribute("cy",a.y.toFixed(1));el.setAttribute("r",a.rad.toFixed(2));
+      el.setAttribute("fill",hsl(a.hue,18+26*cf,56-8*cf));el.setAttribute("fill-opacity",(0.88*a.op).toFixed(2));});}
+  /* speed: slightly slower than before; pressing and holding runs it ten times faster */
+  var BASE=(reduceMotion?0.4:0.8),target=1,spd=1,acc=0,last=null,running=false;
+  function frame(ts){if(!running)return;if(last==null)last=ts;var real=Math.min(0.05,(ts-last)/1000);last=ts;
+    spd+=(target-spd)*Math.min(1,real*3);var dt=real*BASE*spd;
+    acc+=dt;while(acc>=STEP){acc-=STEP;advance();}
+    draw(dt);requestAnimationFrame(frame);}
+  function play(){if(running)return;running=true;last=null;requestAnimationFrame(frame);}
+  function stop(){running=false;}
+  function fast(e){target=10;}function slow(){target=1;}
+  svg.addEventListener("pointerdown",fast);["pointerup","pointerleave","pointercancel"].forEach(function(ev){svg.addEventListener(ev,slow);});
+  svg.addEventListener("contextmenu",function(e){e.preventDefault();});
+  /* begin mid-life */
+  for(var w0=0;w0<1800;w0++)step();outbox.length=0;
+  agents.forEach(function(a,i){a.fresh=0;place(a);a.rad=1.8+Math.min(5,0.6*adj[i].size);});
+  draw(0);ties.forEach(function(e){e.a=1;});draw(0);
+  play();
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!document.hidden)play();else stop();});io.observe(svg);}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else play();});
 })();
-
-
 
 /* ---------- 4. mereological conflict ---------- */
 (function(){
@@ -562,8 +620,8 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
 
 /* ---------- 3. wise cascades ---------- */
 (function(){
-  var N=51,st=$("wc-tau"),sq=$("wc-q"),pathSvg=$("wc-path"),curveSvg=$("wc-curve");
-  var runSeed=17,cache={},cacheQ=null,anim=null;
+  var N=51,Q=0.6,st=$("wc-tau"),sq={value:Q},pathSvg=$("wc-path"),curveSvg=$("wc-curve");
+  var cache={},cacheQ=null;
   function barrier(tau){if(!(tau>0))return Infinity;return Math.floor(1/tau+1e-9)+1;}
   function exact(q,d){
     var key=String(d);if(cacheQ!==q){cache={};cacheQ=q;}if(cache[key])return cache[key];
@@ -576,48 +634,47 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     var EL=0,Pmaj=0;for(var L2=-N;L2<=N;L2++){EL+=L2*dist[L2+off];if(L2>0)Pmaj+=dist[L2+off];}
     var res={mem:(N+EL)/(2*N),maj:Pmaj};cache[key]=res;return res;
   }
-  function simulate(q,d){
-    var r=rngFrom(runSeed),L=0,pts=[[0,0]],start=-1;
-    for(var i=0;i<N;i++){var s=r()<q?1:-1,v;
+  /* forty histories; each voter's private draw is fixed per history, so moving a slider changes only how the same evidence is used */
+  var H=40,batch=0,U=null;
+  function draws(){var r=rngFrom(17+batch*7919);U=[];for(var h=0;h<H;h++){var row=[];for(var i=0;i<N;i++)row.push(r());U.push(row);}}
+  function simulate(h,q,d){
+    var L=0,pts=[0],start=-1;
+    for(var i=0;i<N;i++){var s=U[h][i]<q?1:-1,v;
       if(Math.abs(L)>=d){v=L>0?1:-1;if(start<0)start=i;}else v=s;
-      L+=v;pts.push([i+1,L]);}
+      L+=v;pts.push(L);}
     return {pts:pts,start:start,final:L};
   }
-  function drawPath(animate){
+  function drawPath(){
     var q=+sq.value,tau=+st.value,d=barrier(tau);
-    var sim=simulate(q,d);
     clear(pathSvg);
-    var Lm=40,Rm=14,T=12,B=30,Wd=640-Lm-Rm,Hd=230-T-B;
-    var Ymax=(isFinite(d)&&d<=N)?Math.max(10,d+6):18;Ymax=Math.min(Ymax,N);
+    var Lm=40,Rm=74,T=12,B=30,Wd=640-Lm-Rm,Hd=250-T-B,Ymax=N;
     function X(i){return Lm+i/N*Wd;}function Y(v){return T+(Ymax-v)/(2*Ymax)*Hd;}
-    var cp=S("clipPath",{id:"wcclip"},S("defs",null,pathSvg));S("rect",{x:Lm-2,y:T-2,width:Wd+4,height:Hd+4},cp);
-    if(isFinite(d)&&d<=Ymax){
+    if(isFinite(d)&&d<=N){
       S("rect",{x:Lm,y:Y(d),width:Wd,height:Y(-d)-Y(d),fill:COL.wash},pathSvg);
       S("line",{x1:Lm,x2:Lm+Wd,y1:Y(d),y2:Y(d),stroke:COL.correct,"stroke-width":1.2,"stroke-dasharray":"5 4"},pathSvg);
       S("line",{x1:Lm,x2:Lm+Wd,y1:Y(-d),y2:Y(-d),stroke:COL.incorrect,"stroke-width":1.2,"stroke-dasharray":"5 4"},pathSvg);
-      axisText(pathSvg,Lm+Wd-4,Y(d)-6,"cascade on the correct answer","end",11.5,COL.correct);
-      axisText(pathSvg,Lm+Wd-4,Y(-d)+15,"cascade on the wrong answer","end",11.5,COL.incorrect);
     }
     S("line",{x1:Lm,x2:Lm+Wd,y1:Y(0),y2:Y(0),stroke:COL.line,"stroke-width":1},pathSvg);
-    [-Ymax,0,Ymax].forEach(function(v){axisText(pathSvg,Lm-8,Y(v)+4,(v>0?"+":"")+v,"end",11);});
-    [1,10,20,30,40,51].forEach(function(i){axisText(pathSvg,X(i),T+Hd+17,String(i),"middle",11);});
+    [-50,-25,0,25,50].forEach(function(v){axisText(pathSvg,Lm-8,Y(v)+4,(v>0?"+":"")+v,"end",11);});
+    [1,10,20,30,40,51].forEach(function(i){axisText(pathSvg,X(i),T+Hd+17,String(i),i===51?"end":"middle",11);});
     axisText(pathSvg,12,T+Hd/2,"lead",null,11.5).setAttribute("transform","rotate(-90 12 "+(T+Hd/2)+")");
-    var g=S("g",{"clip-path":"url(#wcclip)"},pathSvg);
-    var cut=sim.start<0?N:sim.start;
-    var d1="",d2="";
-    for(var i=0;i<=cut;i++)d1+=(i?"L":"M")+X(sim.pts[i][0]).toFixed(1)+","+Y(sim.pts[i][1]).toFixed(1);
-    var pA=S("path",{d:d1,fill:"none",stroke:COL.ink,"stroke-width":1.7,"stroke-linejoin":"round"},g),pB=null;
-    if(sim.start>=0){for(var j=cut;j<=N;j++)d2+=(j===cut?"M":"L")+X(sim.pts[j][0]).toFixed(1)+","+Y(sim.pts[j][1]).toFixed(1);
-      pB=S("path",{d:d2,fill:"none",stroke:sim.final>0?COL.correct:COL.incorrect,"stroke-width":3,"stroke-linecap":"round"},g);}
-    if(animate&&!reduceMotion){
-      if(anim)cancelAnimationFrame(anim);
-      var l1=pA.getTotalLength(),l2=pB?pB.getTotalLength():0,tot=l1+l2,t0=null,dur=1300;
-      pA.style.strokeDasharray=l1;pA.style.strokeDashoffset=l1;if(pB){pB.style.strokeDasharray=l2;pB.style.strokeDashoffset=l2;}
-      var step=function(ts){if(t0===null)t0=ts;var f=Math.min(1,(ts-t0)/dur),done=f*tot;
-        pA.style.strokeDashoffset=Math.max(0,l1-done);if(pB)pB.style.strokeDashoffset=Math.max(0,l2-Math.max(0,done-l1));
-        if(f<1)anim=requestAnimationFrame(step);};
-      anim=requestAnimationFrame(step);
-    }
+    var gi=S("g",null,pathSvg),gc=S("g",null,pathSvg),ends=[],cnt={r:0,w:0,n:0};
+    for(var h=0;h<H;h++){var sim=simulate(h,q,d),cut=sim.start<0?N:sim.start,d1="",d2="";
+      for(var i=0;i<=cut;i++)d1+=(i?"L":"M")+X(i).toFixed(1)+","+Y(sim.pts[i]).toFixed(1);
+      S("path",{d:d1,fill:"none",stroke:COL.ink,"stroke-opacity":0.32,"stroke-width":1.2,"stroke-linejoin":"round"},gi);
+      var cat="n";
+      if(sim.start>=0){for(var j=cut;j<=N;j++)d2+=(j===cut?"M":"L")+X(j).toFixed(1)+","+Y(sim.pts[j]).toFixed(1);cat=sim.final>0?"r":"w";
+        S("path",{d:d2,fill:"none",stroke:cat==="r"?COL.correct:COL.incorrect,"stroke-opacity":0.7,"stroke-width":1.6,"stroke-linecap":"round"},gc);}
+      cnt[cat]++;ends.push({v:sim.final,cat:cat});}
+    /* where the forty histories end */
+    var hx=Lm+Wd+10,hw=Rm-18,bins=34,bh=Hd/bins,tally=[];for(var b=0;b<bins;b++)tally.push({r:0,w:0,n:0});
+    ends.forEach(function(e){var b=Math.min(bins-1,Math.max(0,Math.floor((e.v+Ymax)/(2*Ymax)*bins)));tally[b][e.cat]++;});
+    var mx=1;tally.forEach(function(t){mx=Math.max(mx,t.r+t.w+t.n);});
+    S("line",{x1:hx,x2:hx,y1:T,y2:T+Hd,stroke:COL.line},pathSvg);
+    tally.forEach(function(t,b){var x=hx,y=T+Hd-(b+1)*bh;[["r",COL.correct],["w",COL.incorrect],["n",COL.ink3]].forEach(function(c){if(!t[c[0]])return;var w=t[c[0]]/mx*hw;
+      S("rect",{x:x,y:y+0.4,width:w,height:Math.max(1,bh-0.8),fill:c[1],"fill-opacity":0.85},pathSvg);x+=w;});});
+    axisText(pathSvg,hx+hw/2+2,T+Hd+17,"where it ends","middle",11);
+    $("wc-tally").textContent=cnt.r+" correct cascades, "+cnt.w+" wrong, "+cnt.n+" with no cascade";
   }
   function drawCurve(){
     var q=+sq.value,tau=+st.value;
@@ -642,17 +699,76 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
   }
   function update(animate){
     var q=+sq.value,tau=+st.value,d=barrier(tau);
-    $("wc-tau-out").textContent=f2(tau);$("wc-q-out").textContent=f2(q);
-    var cur=drawCurve();drawPath(animate);
+    $("wc-tau-out").textContent=f2(tau);
+    var cur=drawCurve();drawPath();
     $("wc-d").textContent=(!isFinite(d))?"none":(d>N?d+" (beyond 51)":String(d));
     var r=(1-q)/q;$("wc-gr").textContent=(!isFinite(d)||d>N)?"no cascade":f3(1/(1+Math.pow(r,d)));
     $("wc-mem").textContent=f3(cur.mem);$("wc-maj").textContent=f3(cur.maj);
   }
-  update(false);
-  st.addEventListener("input",function(){update(false);});
-  sq.addEventListener("input",function(){update(false);});
-  $("wc-run").addEventListener("click",function(){runSeed=(runSeed*48271+5)%2147483647;update(true);});
+  draws();update();
+  st.addEventListener("input",function(){update();});
+  $("wc-run").addEventListener("click",function(){batch++;draws();update();});
 })();
+
+/* ---------- parallel lanes ----------
+   Each world fixes its signal draws and link draws, so raising the link probability only adds links.
+   What passes along a link is the set of signals revealed upstream, counted once however it arrives.
+   An agent votes the sign of s + tau*e; if tau*|e| > 1 it defers, reveals nothing, and passes the
+   record on unchanged. In a single lane this is the cascade model above. */
+(function(){
+  var L=9,C=21,Q=0.6,TAU=0.67,R=1200,G=40,Wb=Math.ceil(L*C/32);
+  var fab=$("ln-fabric"),grid=$("ln-grid"),sp=$("ln-p"),sc=$("ln-c"),shown=0,worlds=[],res=[],base=null;
+  for(var i=0;i<R;i++){var r=rngFrom(5003+i*7919),sig=new Float64Array(L*C),up=new Float64Array(L*C),dn=new Float64Array(L*C);
+    for(var k=0;k<L*C;k++)sig[k]=r();for(var k2=0;k2<L*C;k2++){up[k2]=r();dn[k2]=r();}worlds.push({sig:sig,up:up,dn:dn});}
+  function run(w,p){
+    var rec=[],vote=new Int8Array(L*C),rev=new Uint8Array(L*C),ins=[];
+    for(var c=0;c<C;c++)for(var l=0;l<L;l++){var id=c*L+l,s=w.sig[id]<Q?1:-1,Rr=new Int32Array(Wb),from=[];
+      if(c>0){from.push(id-L);if(l>0&&w.up[id]<p)from.push(id-L-1);if(l<L-1&&w.dn[id]<p)from.push(id-L+1);}
+      for(var f=0;f<from.length;f++){var Rj=rec[from[f]];for(var b=0;b<Wb;b++)Rr[b]|=Rj[b];}
+      var e=0;for(var b2=0;b2<Wb;b2++){var x=Rr[b2];while(x){var low=x&-x,sid=b2*32+31-Math.clz32(low);e+=(w.sig[sid]<Q?1:-1);x^=low;}}
+      if(TAU*Math.abs(e)>1){vote[id]=e>0?1:-1;}
+      else{var t=s+TAU*e;vote[id]=t===0?s:(t>0?1:-1);rev[id]=1;Rr[id>>5]|=1<<(id&31);}
+      rec.push(Rr);ins.push(from);}
+    return {vote:vote,rev:rev,ins:ins};}
+  function summary(rs,col){var lane=0,maj=0;
+    rs.forEach(function(o){var c=0;for(var l=0;l<L;l++)if(o.vote[(col-1)*L+l]>0)c++;lane+=c/L;if(c*2>L)maj++;});
+    return {lane:lane/rs.length,maj:maj/rs.length};}
+  function drawFabric(){
+    clear(fab);var o=res[shown],w=worlds[shown],col=+sc.value,Lm=40,Rm=14,Tp=14,dx=(640-Lm-Rm)/(C-1),dy=(300-Tp-26)/(L-1);
+    function X(c){return Lm+c*dx;}function Y(l){return Tp+l*dy;}
+    S("rect",{x:X(col-1)-dx/2,y:Tp-11,width:dx,height:(L-1)*dy+22,fill:COL.wash,rx:4},fab);
+    for(var id=0;id<L*C;id++){var c=Math.floor(id/L),l=id%L;
+      o.ins[id].forEach(function(j){var cj=Math.floor(j/L),lj=j%L,diag=lj!==l;
+        S("line",{x1:X(cj),y1:Y(lj),x2:X(c),y2:Y(l),stroke:diag?COL.ink2:COL.line,"stroke-width":diag?1.1:1,"stroke-opacity":diag?0.6:1},fab);});}
+    for(var id2=0;id2<L*C;id2++){var c2=Math.floor(id2/L),l2=id2%L,ok=o.vote[id2]>0,own=w.sig[id2]<Q,dv=!o.rev[id2];
+      S("circle",{cx:X(c2),cy:Y(l2),r:7.2,fill:ok?COL.correct:COL.incorrect,"fill-opacity":dv?0.32:(ok?0.85:0.88),stroke:dv?COL.ink2:"none","stroke-width":1.2,"stroke-dasharray":dv?"2.4 2":null},fab);
+      if(!own)S("circle",{cx:X(c2),cy:Y(l2),r:2.1,fill:COL.ink},fab);}
+    for(var l3=0;l3<L;l3++)axisText(fab,Lm-16,Y(l3)+4,String(l3+1),"end",11,COL.ink2);
+    axisText(fab,10,Tp+(L-1)*dy/2,"lane",null,11).setAttribute("transform","rotate(-90 10 "+(Tp+(L-1)*dy/2)+")");
+    [1,7,14,21].forEach(function(c3){axisText(fab,X(c3-1),300-6,String(c3),"middle",11);});
+    axisText(fab,X(10),300-6,"position","middle",11);}
+  function drawGrid(){
+    clear(grid);var col=+sc.value,Lm=78,Rm=58,T=6,cw=(640-Lm-Rm)/G,rh=17,gap=8,maj=0;
+    for(var r=0;r<=L;r++){var y=T+r*rh+(r===L?gap:0),hits=0;
+      axisText(grid,Lm-8,y+12.5,r<L?"Lane "+(r+1):"Majority","end",12,COL.ink);
+      for(var g=0;g<G;g++){var o=res[g],ok;
+        if(r<L)ok=o.vote[(col-1)*L+r]>0;else{var c=0;for(var l=0;l<L;l++)if(o.vote[(col-1)*L+l]>0)c++;ok=c*2>L;}
+        if(ok)hits++;
+        var cell=S("rect",{x:Lm+g*cw+0.6,y:y+0.6,width:cw-1.2,height:rh-1.2,rx:1.5,fill:ok?COL.correct:COL.incorrect,"fill-opacity":ok?0.78:0.88,stroke:g===shown?COL.ink:"none","stroke-width":g===shown?1.4:0},grid);
+        (function(gg){cell.style.cursor="pointer";cell.addEventListener("click",function(){shown=gg;drawFabric();drawGrid();});})(g);}
+      axisText(grid,640-Rm+8,y+12.5,hits+"/40","start",12,COL.ink2);}
+  }
+  function readouts(){var col=+sc.value,s=summary(res,col),b=summary(base,col);
+    $("ln-lane").innerHTML=f3(s.lane)+" <small>"+f3(b.lane)+" with no cross-links</small>";
+    $("ln-maj").innerHTML=f3(s.maj)+" <small>"+f3(b.maj)+" with no cross-links</small>";}
+  function recompute(){var p=+sp.value;$("ln-p-out").textContent=f2(p);res=worlds.map(function(w){return run(w,p);});draw();}
+  function draw(){$("ln-c-out").textContent=sc.value;drawFabric();drawGrid();readouts();}
+  base=worlds.map(function(w){return run(w,0);});
+  recompute();
+  sp.addEventListener("input",recompute);sc.addEventListener("input",draw);
+  $("ln-next").addEventListener("click",function(){shown=(shown+1)%G;drawFabric();drawGrid();});
+})();
+
 
 /* ---------- 2. evidential variance decomposition ---------- */
 (function(){
@@ -661,7 +777,7 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
   function compute(){
     var n=+sn.value,d=+sd.value,r=rngFrom(seed);
     var reach=Math.min(d,Math.floor(m/2));
-    var IVs=0,SVs=0,means=[],first=null;
+    var IVs=0,SVs=0,means=[],first=null,one=null,worldsMu=[];
     for(var run=0;run<Rruns;run++){
       var x=[],k=[];
       for(var i=0;i<m;i++){var row=[],h=0;for(var t=0;t<n;t++){var v=r()<p?1:0;row.push(v);h+=v;}x.push(row);k.push(h);}
@@ -675,11 +791,12 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
       var wm=0;for(var a=0;a<m;a++)wm+=mu[a];wm/=m;
       var svr=0;for(var b=0;b<m;b++)svr+=(mu[b]-wm)*(mu[b]-wm);svr/=m;
       IVs+=ivr;SVs+=svr;means.push(wm);
-      if(run===0)first=mu;
+      if(run<8)worldsMu.push(mu.slice());
+      if(run===0){first=mu;var s0={},H0=0,N0=0;for(var e0=-reach;e0<=reach;e0++){var j0=((e0)%m+m)%m;if(s0[j0])continue;s0[j0]=1;H0+=k[j0];N0+=n;}one={H:H0,N:N0};}
     }
     var IV=IVs/Rruns,SV=SVs/Rruns,gm=0;for(var c=0;c<Rruns;c++)gm+=means[c];gm/=Rruns;
     var MV=0;for(var e=0;e<Rruns;e++)MV+=(means[e]-gm)*(means[e]-gm);MV/=Rruns;
-    return {IV:IV,SV:SV,MV:MV,EV:IV+SV+MV,first:first,reach:reach};
+    return {IV:IV,SV:SV,MV:MV,EV:IV+SV+MV,first:first,reach:reach,one:one,means:means.slice(0,40),worlds:worldsMu};
   }
   function drawRing(res){
     clear(ring);var cx=150,cy=150,R=108;
@@ -694,6 +811,54 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     S("text",{x:cx,y:cy-4,"text-anchor":"middle","font-size":12.5,fill:COL.ink2},ring,"spread in");
     S("text",{x:cx,y:cy+13,"text-anchor":"middle","font-size":12.5,fill:COL.ink2},ring,"this run: "+spread.toFixed(2));
   }
+  /* the evidence as a block: members across, possible worlds in depth, and each member's pooled
+     samples stacked upward, heads below tails. Individual variance is the mix inside a stack, social
+     variance the differences along a row, modal variance the differences between rows. The top of
+     each stack shows the member's judgment, so seen from above the block is a grid of judgments. */
+  var cube=$("ev-cube"),yaw=-0.3,pitch=0.5,lastRes=null,WR=8,HT=2,GAP=0.22,ROW=2.6;
+  function hexrgb(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+  function shade(c,f){var a=hexrgb(c);return "rgb("+a.map(function(v){return Math.round(Math.min(255,v*f));}).join(",")+")";}
+  var HEADS="#33414A",TAILS="#D9E0DE";
+  function drawCube(res){
+    lastRes=res;clear(cube);
+    var sy=Math.sin(yaw),cyw=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),ox=m/2,oy=((WR-1)*ROW+1)/2;
+    function raw(x,y,z){var X=x-ox,Y=y-oy;return [X*cyw-Y*sy,(X*sy+Y*cyw)*sp-z*cp,X*sy+Y*cyw];}
+    /* fit the block to the frame at any angle */
+    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+    [0,m].forEach(function(x){[0,(WR-1)*ROW+1].forEach(function(y){[0,HT].forEach(function(z){var q=raw(x,y,z);mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});});});
+    var sc=Math.min(420/(mxx-mnx),270/(mxy-mny)),offx=315-(mnx+mxx)/2*sc,offy=165-(mny+mxy)/2*sc;
+    function P(x,y,z){var q=raw(x,y,z);return [offx+q[0]*sc,offy+q[1]*sc,q[2]];}
+    function poly(pts,fill,g){S("polygon",{points:pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "),fill:fill,stroke:"rgba(255,255,255,.4)","stroke-width":0.4},g);}
+    var g=S("g",null,cube),towers=[];
+    for(var w=0;w<WR;w++)for(var i=0;i<m;i++){var yr=(WR-1-w)*ROW,x0=i+GAP/2,x1=i+1-GAP/2,y0=yr+GAP/2,y1=yr+1-GAP/2;
+      towers.push({x0:x0,x1:x1,y0:y0,y1:y1,f:res.worlds[w][i],d:raw((x0+x1)/2,(y0+y1)/2,0)[2]});}
+    towers.sort(function(a,b){return a.d-b.d;});
+    var faces=[["x1",1,0],["x0",-1,0],["y1",0,1],["y0",0,-1]];
+    towers.forEach(function(t){
+      var zH=t.f*HT;
+      [[0,zH,HEADS],[zH,HT,TAILS]].forEach(function(seg){if(seg[1]-seg[0]<1e-6)return;
+        faces.forEach(function(fc){var vis=fc[1]*sy+fc[2]*cyw;if(vis<=0)return;var q;
+          if(fc[0]==="x1")q=[[t.x1,t.y0],[t.x1,t.y1]];else if(fc[0]==="x0")q=[[t.x0,t.y1],[t.x0,t.y0]];else if(fc[0]==="y1")q=[[t.x1,t.y1],[t.x0,t.y1]];else q=[[t.x0,t.y0],[t.x1,t.y0]];
+          var lit=fc[1]!==0?0.86:1.0;
+          poly([P(q[0][0],q[0][1],seg[0]),P(q[1][0],q[1][1],seg[0]),P(q[1][0],q[1][1],seg[1]),P(q[0][0],q[0][1],seg[1])],shade(seg[2],lit),g);});});
+      var top=t.f>0.5?COL.correct:(t.f<0.5?COL.incorrect:"#C9D1D3");
+      poly([P(t.x0,t.y0,HT),P(t.x1,t.y0,HT),P(t.x1,t.y1,HT),P(t.x0,t.y1,HT)],top,g);});
+    /* axes along three edges, in the colours of the variance each one carries */
+    var yb=(WR-1)*ROW+1,cen=P(m/2,yb/2,HT/2);
+    function ax(p,q,col,label){S("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,"stroke-width":2,"stroke-linecap":"round"},cube);
+      var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=mx-cen[0],dy=my-cen[1],L=Math.sqrt(dx*dx+dy*dy)||1,tx=mx+dx/L*16,ty=my+dy/L*16+4;
+      var t=axisText(cube,tx,ty,label,dx<-20?"end":(dx>20?"start":"middle"),11.5,col);t.setAttribute("pointer-events","none");}
+    var near=sy*0+cyw>0?yb+0.25:-0.25,side=sy<0?m+0.25:-0.25;
+    ax(P(0,near,0),P(m,near,0),COL.sv,"members \u00b7 social");
+    ax(P(side,0,0),P(side,yb,0),COL.mv,"possible worlds \u00b7 modal");
+    ax(P(side,near,0),P(side,near,HT),COL.iv,"samples \u00b7 individual");
+  }
+  /* drag to turn the block; straight down gives the grid of judgments */
+  (function(){var drag=null;
+    cube.addEventListener("pointerdown",function(e){drag=[e.clientX,e.clientY,yaw,pitch];cube.setPointerCapture(e.pointerId);});
+    cube.addEventListener("pointermove",function(e){if(!drag||!lastRes)return;var k=0.008;
+      yaw=drag[2]-(e.clientX-drag[0])*k;pitch=Math.max(0.12,Math.min(1.5,drag[3]+(e.clientY-drag[1])*k));drawCube(lastRes);});
+    ["pointerup","pointercancel"].forEach(function(t){cube.addEventListener(t,function(){drag=null;});});})();
   function draw(){
     var res=compute();
     $("ev-n-out").textContent=sn.value;
@@ -702,7 +867,7 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     $("ev-iv").innerHTML=cell(res.IV);$("ev-sv").innerHTML=cell(res.SV);$("ev-mv").innerHTML=cell(res.MV);
     $("ev-ev").innerHTML=res.EV.toFixed(4)+" <small>p(1&minus;p) = 0.24</small>";
     $("ev-b-iv").style.width=(res.IV/res.EV*100)+"%";$("ev-b-sv").style.width=(res.SV/res.EV*100)+"%";$("ev-b-mv").style.width=(res.MV/res.EV*100)+"%";
-    drawRing(res);
+    drawRing(res);drawCube(res);
   }
   draw();
   sn.addEventListener("input",draw);sd.addEventListener("input",draw);
@@ -735,17 +900,22 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     var out={IV:IV/W,SVx:SVx/W,MVx:v(mx),SVj:SVj/W,MVj:v(mj)};
     out.means=mj.slice().sort(function(a,b){return a-b;});return out;
   }
-  var Lm=56,Rm=14,T=12,B=40,Wd=640-Lm-Rm,Hd=250-T-B,path;
-  function X(i){return Lm+i/(W-1)*Wd;}function Y(v){return T+(1-v)*Hd;}
+  /* forty of the two hundred worlds, evenly spaced through the sorted order, drawn as columns of members
+     the way the mereological grid above draws them; each column's correct members sit at the bottom */
+  var Lm=78,Rm=58,T=8,rh=17,Hg=M*rh,Wd=640-Lm-Rm,C=40,cw=Wd/C,path,cells=[];
+  function X(i){return Lm+(i+0.5)/W*Wd;}function Y(v){return T+(1-v)*Hg;}
   function frame(){
-    clear(svg);
-    [0,0.25,0.5,0.75,1].forEach(function(v){S("line",{x1:Lm,x2:Lm+Wd,y1:Y(v),y2:Y(v),stroke:v===0.5?COL.line:COL.wash},svg);axisText(svg,Lm-8,Y(v)+4,v===0?"0":v===1?"1":String(v),"end",11);});
-    axisText(svg,Lm,T+Hd+17,"worst world","start",11);axisText(svg,Lm+Wd,T+Hd+17,"best world","end",11);
-    axisText(svg,Lm+Wd/2,T+Hd+34,"200 possible worlds, sorted","middle",12);
-    var lab=axisText(svg,10,T+Hd/2,"fraction of members correct","middle",11.5);lab.setAttribute("transform","rotate(-90 10 "+(T+Hd/2)+")");
-    path=S("path",{d:"",fill:"none",stroke:COL.ink,"stroke-width":2.4,"stroke-linejoin":"round"},svg);
+    clear(svg);cells=[];
+    for(var c=0;c<C;c++){var col=[];for(var i=0;i<M;i++)col.push(S("rect",{x:Lm+c*cw+0.6,y:T+i*rh+0.6,width:cw-1.2,height:rh-1.2,rx:1.5,"class":"mscell"},svg));cells.push(col);}
+    [0,0.5,1].forEach(function(v){axisText(svg,Lm-8,Y(v)+4,v===0?"0":v===1?"1":"0.5","end",11);});
+    var lab=axisText(svg,Lm-34,T+Hg/2,"members correct","middle",11.5);lab.setAttribute("transform","rotate(-90 "+(Lm-34)+" "+(T+Hg/2)+")");
+    axisText(svg,Lm,T+Hg+17,"worst world","start",11);axisText(svg,Lm+Wd,T+Hg+17,"best world","end",11);
+    axisText(svg,Lm+Wd/2,T+Hg+34,"200 possible worlds, sorted; every fifth drawn as a column","middle",12);
+    path=S("path",{d:"",fill:"none",stroke:COL.ink,"stroke-width":2,"stroke-linejoin":"round"},svg);
   }
   function pathFor(arr){var d="";for(var i=0;i<W;i++)d+=(i?"L":"M")+X(i).toFixed(1)+","+Y(arr[i]).toFixed(1);return d;}
+  function paint(means){for(var c=0;c<C;c++){var k=Math.round(means[c*5+2]*M);
+    for(var i=0;i<M;i++){var ok=i>=M-k;cells[c][i].setAttribute("fill",ok?COL.correct:COL.incorrect);cells[c][i].setAttribute("fill-opacity",ok?0.78:0.88);}}}
   function w(id,v){$(id).style.width=(v/MAXV*100)+"%";}
   function bars(res){
     w("ms-xiv",res.IV);w("ms-xsv",res.SVx);w("ms-xmv",res.MVx);
@@ -757,7 +927,7 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     var v=+ss.value;$("ms-s-out").textContent=v===0?"none":(Math.abs(v)*10)+"% of the way toward "+(v>0?"similar":"different");
   }
   function update(animate){
-    var res=compute(+ss.value/10),from=cur?cur.means:null;cur=res;bars(res);
+    var res=compute(+ss.value/10),from=cur?cur.means:null;cur=res;bars(res);paint(res.means);
     if(anim){cancelAnimationFrame(anim);anim=null;}
     if(!animate||!from||reduceMotion){path.setAttribute("d",pathFor(res.means));return;}
     var t0=null,dur=300;
@@ -773,14 +943,15 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
 /* ---------- selective sharing ---------- */
 (function(){
   var NL=12,T=60,n=10,eps=0.05,lc=Math.log10((0.5+eps)/(0.5-eps)),p=0.45,TRUST=0.5,RUNS=120;
-  var sd=$("sh-d"),sk=$("sh-k"),grid=$("sh-grid"),curve=$("sh-curve"),seed=1,anim=null,summary=null,display=null;
+  var sd=$("sh-d"),sk=$("sh-k"),curve=$("sh-curve"),summary=null,display=null;
   function isSel(i,k){return Math.floor((i+1)*k/NL)>Math.floor(i*k/NL);}
   function cred(l){if(l>9)return 1;if(l<-9)return 0;var q=Math.pow(10,l);return q/(1+q);}
   function neighbors(depth){var nb=[];for(var i=0;i<NL;i++){var set={};for(var d=1;d<=depth;d++){set[(i+d)%NL]=1;set[(i-d+NL)%NL]=1;}delete set[i];nb.push(Object.keys(set).map(Number));}return nb;}
   function sim(kSel,depth,sdv,keep){
     var r=rngFrom(sdv),rn=randnFrom(r),lo=[],i,j,nb=neighbors(depth);
     for(i=0;i<NL;i++)lo.push(rn()*0.5);
-    var rounds=keep?[]:null;
+    var cred0=keep?lo.map(cred):null;
+    var rounds=keep?[]:null,path=[lo.map(cred).reduce(function(x,y){return x+y;},0)/NL];
     for(var t=0;t<T;t++){
       var k=[],c,share,dl=new Array(NL);
       for(i=0;i<NL;i++){var h=0;for(j=0;j<n;j++)if(r()<p)h++;k.push(h);lo[i]+=(2*h-n)*lc;lo[i]=Math.max(-10,Math.min(10,lo[i]));}
@@ -789,42 +960,45 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
       for(j=0;j<NL;j++){dl[j]=0;nb[j].forEach(function(ii){if(share[ii])dl[j]+=TRUST*(2*k[ii]-n)*lc;});}
       for(j=0;j<NL;j++){lo[j]+=dl[j];lo[j]=Math.max(-10,Math.min(10,lo[j]));}
       if(keep)rounds.push({k:k,share:share,cred:lo.map(cred)});
+      path.push(lo.map(cred).reduce(function(x,y){return x+y;},0)/NL);
     }
     var fc=lo.map(cred),bel=0;for(i=0;i<NL;i++)if(fc[i]>0.5)bel++;
-    return {bel:bel,cat:bel===0?"right":(bel===NL?"wrong":"split"),rounds:rounds};
+    return {bel:bel,cat:bel===0?"right":(bel===NL?"wrong":"split"),rounds:rounds,path:path,cred0:cred0};
   }
+  /* every history's evidence is drawn from its own seed, so the same histories are rerun as the sliders move */
+  var batch=0;function seedOf(i){return (i+1+batch*RUNS)*7919;}
   function summarize(){
-    var sel=+sk.value,depth=+sd.value,SV=0,means=[],cats={right:0,wrong:0,split:0};
-    for(var s=1;s<=RUNS;s++){var o=sim(sel,depth,s*7919,false),m=o.bel/NL;SV+=m*(1-m);means.push(m);cats[o.cat]++;}
+    var sel=+sk.value,depth=+sd.value,SV=0,means=[],cats={right:0,wrong:0,split:0},runs=[];
+    for(var i=0;i<RUNS;i++){var o=sim(sel,depth,seedOf(i),false),m=o.bel/NL;SV+=m*(1-m);means.push(m);cats[o.cat]++;runs.push(o);}
     SV/=RUNS;var g=0;means.forEach(function(x){g+=x;});g/=RUNS;var MV=0;means.forEach(function(x){MV+=(x-g)*(x-g);});MV/=RUNS;
     var modal="right";["split","wrong"].forEach(function(c){if(cats[c]>cats[modal])modal=c;});
-    return {SV:SV,MV:MV,cats:cats,modal:modal};
+    var rep=0,best=1e9;runs.forEach(function(o,i){if(o.cat!==modal)return;var sc=modal==="split"?Math.abs(o.bel-NL/2):i;if(sc<best){best=sc;rep=i;}});
+    return {SV:SV,MV:MV,cats:cats,modal:modal,runs:runs,rep:rep};
   }
-  function pickSeed(){
-    var sel=+sk.value,depth=+sd.value,best=null,bestScore=1e9;
-    for(var s=seed;s<seed+(summary.modal==="split"?150:80);s++){var o=sim(sel,depth,s,false);if(o.cat!==summary.modal)continue;
-      if(summary.modal!=="split"){best=s;break;}var sc=Math.abs(o.bel-NL/2);if(sc<bestScore){bestScore=sc;best=s;}}
-    if(best===null)best=seed;
-    return {seed:best,run:sim(sel,depth,best,true)};
-  }
-  function drawGrid(run,upto){
-    clear(grid);
-    var Lm=58,Rm=78,Tp=20,cw=(640-Lm-Rm)/T,rh=16.5;
-    axisText(grid,640-Rm+10+(Rm-22)/2,12,"credence","middle",11);
-    for(var i=0;i<NL;i++){
-      var y=Tp+i*rh;
-      axisText(grid,Lm-8,y+12,"Lab "+(i+1),"end",11.5,COL.ink);
-      if(isSel(i,+sk.value))S("circle",{cx:5,cy:y+8,r:3,fill:COL.ink3},grid);
-      for(var t=0;t<upto;t++){var R=run.rounds[t],fav=R.k[i]/n>0.5,x=Lm+t*cw;
-        if(R.share[i])S("rect",{x:x+0.6,y:y+0.8,width:cw-1.2,height:rh-1.6,rx:1,fill:fav?COL.ink:"#C9D1D3"},grid);
-        else S("rect",{x:x+1,y:y+1.3,width:cw-2,height:rh-2.6,rx:1,fill:"none",stroke:COL.ink3,"stroke-width":0.8},grid);}
-      var c=run.rounds[Math.max(0,upto-1)].cred[i],bx=640-Rm+10,bw=Rm-22;
-      S("rect",{x:bx,y:y+3,width:bw,height:rh-6,fill:COL.wash,rx:2},grid);
-      S("rect",{x:bx,y:y+3,width:Math.max(0.5,bw*c),height:rh-6,fill:COL.mv,rx:2},grid);
-      S("line",{x1:bx+bw/2,x2:bx+bw/2,y1:y+1,y2:y+rh-1,stroke:COL.ink,"stroke-width":1},grid);
-    }
-    var yb=Tp+NL*rh+15;
-    axisText(grid,Lm,yb,"round 1","start",11);axisText(grid,640-Rm,yb,"round 60","end",11);
+  var catCol={right:COL.correct,split:COL.sv,wrong:COL.incorrect};
+  function drawFan(sm){
+    var fan=$("sh-fan");clear(fan);
+    var Lm=40,Rm=74,Tp=10,B=30,Wd=640-Lm-Rm,Hd=240-Tp-B;
+    function X(t){return Lm+t/T*Wd;}function Y(v){return Tp+(1-v)*Hd;}
+    [0,0.5,1].forEach(function(v){S("line",{x1:Lm,x2:Lm+Wd,y1:Y(v),y2:Y(v),stroke:v===0.5?COL.line:COL.wash},fan);axisText(fan,Lm-8,Y(v)+4,String(v),"end",11);});
+    [1,20,40,60].forEach(function(t){axisText(fan,X(t),Tp+Hd+17,String(t),t===60?"end":"middle",11);});
+    axisText(fan,Lm+Wd/2,Tp+Hd+30,"round","middle",11);
+    axisText(fan,12,Tp+Hd/2,"credence that B is better",null,11).setAttribute("transform","rotate(-90 12 "+(Tp+Hd/2)+")");
+    function line(o){var d="";o.path.forEach(function(v,t){d+=(t?"L":"M")+X(t).toFixed(1)+","+Y(v).toFixed(1);});return d;}
+    var g=S("g",null,fan);
+    sm.runs.forEach(function(o,i){if(i===sm.rep)return;S("path",{d:line(o),fill:"none",stroke:catCol[o.cat],"stroke-opacity":0.32,"stroke-width":1.1,"stroke-linejoin":"round"},g);});
+    sm.runs.forEach(function(o,i){if(i===sm.rep)return;var hp=S("path",{d:line(o),fill:"none",stroke:"transparent","stroke-width":7,"pointer-events":"stroke"},g);hp.style.cursor="pointer";hp.addEventListener("click",function(){follow(i);});});
+    var rp=line(sm.runs[sm.rep]);
+    S("path",{d:rp,fill:"none",stroke:"#fff","stroke-width":4.5,"stroke-linejoin":"round"},fan);
+    S("path",{d:rp,fill:"none",stroke:COL.ink,"stroke-width":2,"stroke-linejoin":"round"},fan);
+    /* where the histories end */
+    var hx=Lm+Wd+10,hw=Rm-18,bins=24,bh=Hd/bins,tally=[];for(var b=0;b<bins;b++)tally.push({right:0,split:0,wrong:0});
+    sm.runs.forEach(function(o){var v=o.path[T],b=Math.min(bins-1,Math.floor(v*bins));tally[b][o.cat]++;});
+    var mx=1;tally.forEach(function(t){mx=Math.max(mx,t.right+t.split+t.wrong);});
+    S("line",{x1:hx,x2:hx,y1:Tp,y2:Tp+Hd,stroke:COL.line},fan);
+    tally.forEach(function(t,b){var x=hx,y=Tp+Hd-(b+1)*bh;["right","split","wrong"].forEach(function(c){if(!t[c])return;var w=t[c]/mx*hw;
+      S("rect",{x:x,y:y+0.4,width:w,height:Math.max(1,bh-0.8),fill:catCol[c],"fill-opacity":0.85},fan);x+=w;});});
+    axisText(fan,hx+hw/2+2,Tp+Hd+17,"where it ends","middle",11);
   }
   function series(run,upto){var rec=[],obs=[],K=0,N=0,OK=0,ON=0;
     for(var t=0;t<upto;t++){var R=run.rounds[t];for(var j=0;j<NL;j++){OK+=R.k[j];ON+=n;if(R.share[j]){K+=R.k[j];N+=n;}}rec.push(N?K/N:null);obs.push(OK/ON);}
@@ -860,26 +1034,54 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     var fab=gap<=0?0:gap/(1-rec)*100;
     $("sh-fab").innerHTML=Math.round(fab)+" <small>invented successes per 100 real trials</small>";
   }
+  /* the community itself: the followed history replayed on the ring of labs */
+  var ring=$("sh-ring"),rAnim=null,rT=0,rLast=null,rRun=null,rNodes=[],rDots=null,rCount=null,ROUND=0.17,rVisible=true;
+  function mixHex(a,b,t){function h(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}var A=h(a),B=h(b);return "rgb("+A.map(function(v,i){return Math.round(v+(B[i]-v)*t);}).join(",")+")";}
+  function credCol(c){return c<0.5?mixHex("#C9D1D3",COL.correct,Math.min(1,(0.5-c)*2.4)):mixHex("#C9D1D3",COL.incorrect,Math.min(1,(c-0.5)*2.4));}
+  var RC=[320,150],RR=112;
+  function rpos(i){var a=-Math.PI/2+i*2*Math.PI/NL;return [RC[0]+RR*Math.cos(a),RC[1]+RR*Math.sin(a)];}
+  function ringSetup(run){
+    clear(ring);rRun=run;rNodes=[];var depth=+sd.value,nb=neighbors(depth),sel=+sk.value;
+    var g=S("g",null,ring);
+    nb.forEach(function(list,i){list.forEach(function(j){if(j<i)return;var a=rpos(i),b=rpos(j);S("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:COL.line,"stroke-width":1},g);});});
+    rDots=S("g",null,ring);
+    for(var i=0;i<NL;i++){var p=rpos(i),grp=S("g",null,ring);
+      if(isSel(i,sel))S("circle",{cx:p[0],cy:p[1],r:20.5,fill:"none",stroke:COL.ink3,"stroke-width":1,"stroke-dasharray":"2 2.5"},grp);
+      var c=S("circle",{cx:p[0],cy:p[1],r:15.5,fill:credCol(run.cred0[i]),stroke:"#fff","stroke-width":1.5},grp);
+      rNodes.push(c);}
+    rCount=axisText(ring,RC[0],RC[1]+4,"","middle",12,COL.ink2);
+    rT=0;rLast=null;if(rAnim)cancelAnimationFrame(rAnim);
+    if(reduceMotion){ringFrame(T);return;}
+    rAnim=requestAnimationFrame(ringTick);}
+  function ringFrame(t){
+    var r=Math.min(T,Math.floor(t)),u=t-r,run=rRun,nb=neighbors(+sd.value);
+    for(var i=0;i<NL;i++){var a=r===0?run.cred0[i]:run.rounds[r-1].cred[i],b=r<T?run.rounds[r].cred[i]:a;
+      rNodes[i].setAttribute("fill",credCol(a+(b-a)*Math.min(1,u*1.4)));}
+    clear(rDots);
+    if(r<T){var R=run.rounds[r];for(var i2=0;i2<NL;i2++){if(!R.share[i2])continue;var fav=R.k[i2]*2>n,p0=rpos(i2);
+      nb[i2].forEach(function(j){var p1=rpos(j),e=u*u*(3-2*u);
+        S("circle",{cx:p0[0]+(p1[0]-p0[0])*e,cy:p0[1]+(p1[1]-p0[1])*e,r:2.6,fill:fav?COL.incorrect:COL.correct,"fill-opacity":(0.85*Math.sin(Math.PI*u)).toFixed(2)},rDots);});}}
+    rCount.textContent=r<T?"round "+(r+1)+" of "+T:"after "+T+" rounds";}
+  function ringTick(ts){if(!rVisible){rAnim=null;return;}if(rLast==null)rLast=ts;var dt=Math.min(0.05,(ts-rLast)/1000);rLast=ts;rT+=dt/ROUND;
+    ringFrame(Math.min(T,rT));if(rT<T)rAnim=requestAnimationFrame(ringTick);else{rAnim=null;ringFrame(T);}}
+  if("IntersectionObserver" in window){var rio=new IntersectionObserver(function(es){rVisible=es[0].isIntersecting;if(rVisible&&rRun&&rT<T&&!rAnim&&!reduceMotion){rLast=null;rAnim=requestAnimationFrame(ringTick);}});rio.observe(ring);}
+  $("sh-replay").addEventListener("click",function(){if(rRun)ringSetup(rRun);});
   function showSummary(){
     var s=summary,max=0.25;
-    $("sh-cr").textContent=s.cats.right+" of "+RUNS;$("sh-cs").textContent=s.cats.split+" of "+RUNS;$("sh-cw").textContent=s.cats.wrong+" of "+RUNS;
+    $("sh-tally").textContent="Of "+RUNS+" histories, "+s.cats.right+" end with every lab right, "+s.cats.split+" split into camps, and "+s.cats.wrong+" end with every lab wrong.";
     $("sh-sv").style.width=(s.SV/max*100)+"%";$("sh-mv").style.width=(s.MV/max*100)+"%";
     $("sh-sv-t").textContent=s.SV.toFixed(3);$("sh-mv-t").textContent=s.MV.toFixed(3);
     $("sh-vtot").textContent="total "+(s.SV+s.MV).toFixed(3)+" of a possible 0.25";
   }
-  function show(upto){var sr=series(display,upto);drawGrid(display,upto);drawCurve(sr,upto);readouts(display,upto,sr);}
-  function play(animate){
-    if(anim){clearInterval(anim);anim=null;}
-    if(animate&&!reduceMotion){var u=1;show(u);anim=setInterval(function(){u++;show(u);if(u>=T){clearInterval(anim);anim=null;}},24);}
-    else show(T);
-  }
+  function show(){var sr=series(display,T);drawCurve(sr,T);readouts(display,T,sr);}
   function sync(){
     var d=+sd.value,k=Math.min(2*d,NL-1);$("sh-d-out").textContent=k===NL-1?"all 11":String(k);
     $("sh-k-out").textContent=sk.value+" of 12";
   }
-  function recompute(){sync();summary=summarize();showSummary();seed=1;var pk=pickSeed();seed=pk.seed;display=pk.run;play(false);}
+  function follow(i){summary.rep=i;drawFan(summary);display=sim(+sk.value,+sd.value,seedOf(i),true);show();ringSetup(display);}
+  function recompute(){sync();summary=summarize();showSummary();follow(summary.rep);}
   sd.addEventListener("input",recompute);sk.addEventListener("input",recompute);
-  $("sh-run").addEventListener("click",function(){seed=seed+1;display=sim(+sk.value,+sd.value,seed,true);play(true);});
+  $("sh-run").addEventListener("click",function(){batch++;recompute();});
   recompute();
 })();
 
