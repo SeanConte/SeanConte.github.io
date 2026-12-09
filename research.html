@@ -480,7 +480,9 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
    The truths, the share of evidence that comes from the sources, the weight on peers, the
    number of ties, how strongly ties sort by agreement, how readily members take on their
    neighbours' hues, and where each source sits on the colour wheel all drift on unrelated
-   slow cycles. Nothing is scripted. Press and hold to run it ten times faster. */
+   slow cycles. Each member also holds a norm tying its two credences together, which spreads
+   along ties on its own; when norms are shared and coherence pressure runs high, members fall
+   onto common curves. Nothing is scripted. Press and hold to run it ten times faster. */
 (function(){
   var NS="http://www.w3.org/2000/svg",svg=$("field"),VW=640,VH=460;
   var r=rngFrom((Date.now()%100000)|0),rn=randnFrom(r);
@@ -494,7 +496,15 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
   function settings(){return {p1:0.5+0.09*wave(97,0),p2:0.5+0.09*wave(149,1.7),share:0.5+0.47*wave(173,0.6),tau:0.5+0.45*wave(211,1.3),
     deg:2+3*(1+wave(137,2.1)),sort:0.5*(1+wave(257,0.4)),conform:0.5*(1+wave(191,3.0)),c:centers()};}
   function nearest(h,c){var b=0,bd=999;for(var k=0;k<K;k++){var d=Math.abs(hd(h,c[k]));if(d<bd){bd=d;b=k;}}return b;}
-  for(var i=0;i<N;i++){agents.push({L1:rn()*0.8,L2:rn()*0.8,h:r()*360});adj.push(new Set());}
+  /* each member also holds a coherence norm tying its two credences together: around its own centre
+     (c1, c2) it keeps u1((L1-c1)^2+(L2-c2)^2)/2 + u2(L1-c1)(L2-c2) at the level that passes through its
+     own reference point. Depending on (u1, u2) the curve is a circle, an ellipse or a pair of hyperbola
+     branches. Norms spread along ties independently of sources and hues. When norms are widely shared
+     and coherence pressure is high, members line up on a common curve; most of the time they do not. */
+  function newNorm(A){var f=r()*6.283,th=r()*6.283,R=0.9+r()*1.0;A.u1=Math.cos(f);A.u2=Math.sin(f);A.c1=rn()*0.5;A.c2=rn()*0.5;A.p1=R*Math.cos(th);A.p2=R*Math.sin(th);A.spin=r()<0.5?1:-1;}
+  for(var i=0;i<N;i++){var A0={L1:rn()*0.8,L2:rn()*0.8,h:r()*360};newNorm(A0);agents.push(A0);adj.push(new Set());}
+  var coh=0.5,ncf=0.6;
+  function sgm(x){return 1/(1+Math.exp(-x));}
   for(var i2=0;i2<N;i2++)for(var k0=0;k0<2;k0++)tie(i2,Math.floor(r()*N));
   function ev(p){var mu=LR*RATE*(2*p-1)*STEP,sd=LR*Math.sqrt(RATE*4*p*(1-p)*STEP);return mu+sd*rn();}
   function dist(a,b){var d1=a.L1-b.L1,d2=a.L2-b.L2;return d1*d1+d2*d2;}
@@ -504,15 +514,31 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     var n1=[],n2=[],nh=[],w=Math.sqrt(s.share),wp=Math.sqrt(1-s.share);
     for(i=0;i<N;i++){var A=agents[i],src=nearest(A.h,s.c),e1=w*b1[src]+wp*ev(s.p1),e2=w*b2[src]+wp*ev(s.p2),q1=0,q2=0,qh=0,n=adj[i].size;
       if(n){adj[i].forEach(function(j){var B=agents[j];q1+=B.L1-A.L1;q2+=B.L2-A.L2;qh+=hd(A.h,B.h);if(r()<0.009)outbox.push([j,i]);});
-        q1*=s.tau*0.5*STEP/n;q2*=s.tau*0.5*STEP/n;qh*=0.15*s.conform*STEP/n;}
+        var pull=s.tau*0.5*STEP/n*(1-0.7*sgm(coh*1.6));q1*=pull;q2*=pull;qh*=0.15*s.conform*STEP/n;}
       n1.push((A.L1+e1+q1)*keep);n2.push((A.L2+e2+q2)*keep);nh.push(A.h+qh+0.06*(1-s.conform)*STEP*hd(A.h,s.c[src])+rn()*1.3*Math.sqrt(STEP));}
     for(i=0;i<N;i++){agents[i].L1=n1[i];agents[i].L2=n2[i];agents[i].h=(nh[i]+360)%360;}
+    /* coherence pressure and how readily norms spread wander as slow random processes */
+    coh+=0.025*(0.5-coh)*STEP+0.32*Math.sqrt(STEP)*rn();ncf+=0.02*(0.6-ncf)*STEP+0.32*Math.sqrt(STEP)*rn();
+    var kap=3.2*Math.pow(sgm(coh*1.6),1.5),nrate=0.25*sgm(ncf*1.6);
+    var nn=[],KEYS=["u1","u2","c1","c2","p1","p2"];
+    for(i=0;i<N;i++){var C=agents[i],ul=Math.hypot(C.u1,C.u2)+1e-6,u1=C.u1/ul,u2=C.u2/ul,pl=Math.hypot(C.p1,C.p2)+1e-6,ps=Math.max(pl,0.9)/pl,
+        X=C.L1-C.c1,Y=C.L2-C.c2,PX=C.p1*ps,PY=C.p2*ps,
+        gv=u1*(X*X+Y*Y)/2+u2*X*Y-(u1*(PX*PX+PY*PY)/2+u2*PX*PY),gx=u1*X+u2*Y,gy=u1*Y+u2*X,gg=gx*gx+gy*gy+0.15,
+        st=Math.max(-0.6,Math.min(0.6,kap*gv/gg*STEP)),gn=Math.sqrt(gg)+1e-6,tv=0.9*kap/3.2*STEP*C.spin;
+      /* under coherence pressure a member also travels along its own curve, as Wilensky's turtles do */
+      C.L1=C.L1-st*gx-tv*gy/gn;C.L2=C.L2-st*gy+tv*gx/gn;
+      var m6=[0,0,0,0,0,0],nb=adj[i].size;if(nb)adj[i].forEach(function(j){var D=agents[j];KEYS.forEach(function(k,q){m6[q]+=D[k]-C[k];});});
+      nn.push(KEYS.map(function(k,q){return C[k]+(nb?nrate*STEP*m6[q]/nb:0)+0.025*Math.sqrt(STEP)*rn();}));}
+    for(i=0;i<N;i++)KEYS.forEach(function(k,q){agents[i][k]=nn[i][q];});
+    /* keep each norm's shape vector at unit length and its reference point at least 0.9 out, so averaging
+       neighbours' norms averages their directions */
+    for(i=0;i<N;i++){var Z=agents[i],ul2=Math.hypot(Z.u1,Z.u2)+1e-9,pl2=Math.hypot(Z.p1,Z.p2)+1e-9,pk=Math.max(0.9,Math.min(2,pl2))/pl2;Z.u1/=ul2;Z.u2/=ul2;Z.p1*=pk;Z.p2*=pk;}
     var m=0;for(i=0;i<N;i++)m+=adj[i].size;m/=N;
     i=Math.floor(r()*N);var A2=agents[i];
     if(m<s.deg){var best=Math.floor(r()*N);if(r()<s.sort)for(var c=0;c<8;c++){var cand=Math.floor(r()*N);if(dist(agents[cand],A2)<dist(agents[best],A2))best=cand;}tie(i,best);}
     else if(adj[i].size){var arr=Array.from(adj[i]),pick=arr[Math.floor(r()*arr.length)];
       if(r()<s.sort)arr.forEach(function(j){if(dist(agents[j],A2)>dist(agents[pick],A2))pick=j;});cut(i,pick);}
-    for(i=0;i<N;i++)if(r()<0.0065*STEP){Array.from(adj[i]).forEach(function(j){cut(i,j);});var B=agents[i];B.L1=rn()*0.6;B.L2=rn()*0.6;B.h=r()*360;B.fresh=1;tie(i,Math.floor(r()*N));tie(i,Math.floor(r()*N));}
+    for(i=0;i<N;i++)if(r()<0.0065*STEP){Array.from(adj[i]).forEach(function(j){cut(i,j);});var B=agents[i];B.L1=rn()*0.6;B.L2=rn()*0.6;B.h=r()*360;newNorm(B);B.fresh=1;tie(i,Math.floor(r()*N));tie(i,Math.floor(r()*N));}
     t+=STEP;return s;}
   /* drawing: each point follows its member with a damped spring, so motion is continuous
      and nothing jumps from one step to the next */
@@ -562,6 +588,8 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!document.hidden)play();else stop();});io.observe(svg);}
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else play();});
 })();
+
+/* ---------- 4. mereological conflict ---------- */
 
 /* ---------- 4. mereological conflict ---------- */
 (function(){
