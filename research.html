@@ -245,12 +245,12 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
     <figure class="phr" style="margin:0"><img class="shot" src="images/research-sorted-runs.jpg" alt="Sean Conte presenting a chart of sorted run outcomes" width="1050" height="703" loading="lazy"><figcaption>Photo by Alastair Norcross</figcaption></figure>
   </div>
   <div class="model">
-    <p class="cap">In each of 200 possible worlds, ten members hold 21 samples each from a coin that lands heads 55% of the time, so the community's evidence and each member's share of it stay fixed. Members then trade samples, heads for tails, so that their holdings become more similar or more different. Each member judges that heads is more likely when most of its samples are heads. Each column is one world, with its correct members at the bottom, and the worlds are sorted from worst to best.</p>
+    <p class="cap">In each of 200 possible worlds, the community draws 210 samples from a coin that lands heads 52% of the time and spreads them evenly over ten members on a ring, 21 to each. Each member sees its own samples and those of its nearest neighbors on each side. Each member judges that heads is more likely when most of the samples it sees are heads. Each column is one world, with its correct members at the bottom, and the worlds are sorted from worst to best.</p>
     <svg id="ms-svg" viewBox="0 0 640 220" role="img" aria-label="Forty of two hundred possible worlds as columns of ten members, right or wrong, sorted from worst to best, with the fraction correct in all two hundred drawn as a line"></svg>
     <div class="legend"><span><i class="sw" style="background:var(--correct);opacity:.78"></i>member judges correctly</span><span><i class="sw" style="background:var(--incorrect);opacity:.88"></i>member judges wrongly</span><span><i class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0;vertical-align:3px"></i>fraction correct, all 200 worlds</span></div>
-    <p class="watch">Trade toward similar evidence and the columns turn solid, as more worlds end with every member right or every member wrong, and the line tilts toward vertical. Trade toward different evidence and every column mixes and the line flattens. The evidence bar shows variance moving only between individual and social. The judgment bar shows it moving between social and modal.</p>
+    <p class="watch">Share with more neighbors and the columns turn solid, as more worlds end with every member right or every member wrong, and the line tilts toward vertical. The community&rsquo;s evidence stays the same in every world; only how much of it each member sees changes. The evidence bar shows variance moving from social to individual. The judgment bar shows it moving from social to modal.</p>
     <div class="controls one">
-      <div class="ctl"><label for="ms-s"><span>Trading</span> <output id="ms-s-out" for="ms-s">none</output></label><input type="range" id="ms-s" min="-10" max="10" step="1" value="0" aria-describedby="ms-ends"><div id="ms-ends" class="ends"><span>toward different evidence</span><span>toward similar evidence</span></div></div>
+      <div class="ctl"><label for="ms-s"><span>Neighbors each member shares with, on each side</span> <output id="ms-s-out" for="ms-s">none</output></label><input type="range" id="ms-s" min="0" max="5" step="1" value="0" aria-describedby="ms-ends"><div id="ms-ends" class="ends"><span>only its own samples</span><span>everyone sees everything</span></div></div>
     </div>
     <div class="vbar" aria-live="polite">
       <div class="lab"><span>Variance in the evidence</span><span id="ms-xtot"></span></div>
@@ -905,26 +905,23 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
 })();
 
 
-/* ---------- modal and social variance: trading fixed evidence ---------- */
+/* ---------- modal and social variance: sharing a fixed pool of evidence ---------- */
 (function(){
-  var M=10,n=21,p=0.55,W=200,seed=3,H0;
+  var M=10,n=21,p=0.52,W=200,seed=128,H0;
   var svg=$("ms-svg"),ss=$("ms-s"),cur=null,anim=null,MAXV=0.25;
+  /* each world draws one pool of M*n samples, spread over the ring as one block of n per member;
+     every sharing level reads the same blocks */
   function gen(){var r=rngFrom(seed);H0=[];for(var w=0;w<W;w++){var h=[];for(var i=0;i<M;i++){var c=0;for(var t=0;t<n;t++)if(r()<p)c++;h.push(c);}H0.push(h);}}
-  // one trade moves a head from one member to another in exchange for a tail
-  function tradeAlike(h){var mx=0,mn=0;for(var i=1;i<M;i++){if(h[i]>h[mx])mx=i;if(h[i]<h[mn])mn=i;}if(h[mx]-h[mn]<2)return false;h[mx]--;h[mn]++;return true;}
-  function tradeApart(h){var rec=-1,don=-1;
-    for(var i=0;i<M;i++){if(h[i]<n&&(rec<0||h[i]>h[rec]))rec=i;}
-    for(var j=0;j<M;j++){if(j!==rec&&h[j]>0&&(don<0||h[j]<h[don]))don=j;}
-    if(rec<0||don<0||h[don]>h[rec])return false;h[rec]++;h[don]--;return true;}
-  function holdings(h0,s){
-    if(s===0)return h0.slice();
-    var f=s>0?tradeAlike:tradeApart,probe=h0.slice(),need=0;while(f(probe))need++;
-    var h=h0.slice(),k=Math.round(Math.abs(s)*need);for(var t=0;t<k;t++)f(h);return h;}
+  /* at level k a member sees its own block and the blocks of its k nearest neighbors on each side,
+     until everyone sees every block; returns heads seen and samples seen */
+  function seen(blocks,k){var wd=Math.min(2*k+1,M),hs=[],ns=[];
+    for(var i=0;i<M;i++){var c=0;if(wd===M){for(var j=0;j<M;j++)c+=blocks[j];}else{for(var d=-k;d<=k;d++)c+=blocks[(i+d+M)%M];}hs.push(c);ns.push(wd*n);}
+    return {h:hs,n:ns};}
   function compute(s){
     var IV=0,SVx=0,mx=[],SVj=0,mj=[];
-    for(var w=0;w<W;w++){var h=holdings(H0[w],s),m=0,iv=0,c=0;
-      for(var i=0;i<M;i++){var e=h[i]/n;iv+=e*(1-e);m+=e;if(h[i]*2>n)c++;}
-      iv/=M;m/=M;var sv=0;for(var j=0;j<M;j++){var d=h[j]/n-m;sv+=d*d;}sv/=M;
+    for(var w=0;w<W;w++){var o=seen(H0[w],s),m=0,iv=0,c=0,e=[];
+      for(var i=0;i<M;i++){e.push(o.h[i]/o.n[i]);iv+=e[i]*(1-e[i]);m+=e[i];if(o.h[i]*2>o.n[i])c++;}
+      iv/=M;m/=M;var sv=0;for(var j=0;j<M;j++){var d=e[j]-m;sv+=d*d;}sv/=M;
       IV+=iv;SVx+=sv;mx.push(m);var mu=c/M;SVj+=mu*(1-mu);mj.push(mu);}
     function v(a){var g=0;a.forEach(function(x){g+=x;});g/=a.length;var r=0;a.forEach(function(x){r+=(x-g)*(x-g);});return r/a.length;}
     var out={IV:IV/W,SVx:SVx/W,MVx:v(mx),SVj:SVj/W,MVj:v(mj)};
@@ -954,10 +951,10 @@ function axisText(g,x,y,t,anchor,size,fill){return S("text",{x:x,y:y,"text-ancho
     w("ms-jsv",res.SVj);w("ms-jmv",res.MVj);
     $("ms-jsv-t").textContent=res.SVj.toFixed(3);$("ms-jmv-t").textContent=res.MVj.toFixed(3);
     $("ms-jtot").textContent="total "+(res.SVj+res.MVj).toFixed(3);
-    var v=+ss.value;$("ms-s-out").textContent=v===0?"none":(Math.abs(v)*10)+"% of the way toward "+(v>0?"similar":"different");
+    var v=+ss.value;$("ms-s-out").textContent=v===0?"none":(2*v+1>=M?"all":String(v));
   }
   function update(animate){
-    var res=compute(+ss.value/10),from=cur?cur.means:null;cur=res;bars(res);paint(res.means);
+    var res=compute(+ss.value),from=cur?cur.means:null;cur=res;bars(res);paint(res.means);
     if(anim){cancelAnimationFrame(anim);anim=null;}
     if(!animate||!from||reduceMotion){path.setAttribute("d",pathFor(res.means));return;}
     var t0=null,dur=300;
