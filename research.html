@@ -149,6 +149,14 @@ footer .inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
 footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
 .shot{display:block;width:100%;height:auto;border-radius:6px;margin-top:36px}
 .phr figcaption{font-family:var(--sans);font-size:12.5px;color:var(--ink3);margin-top:8px}
+/* the step from a mini-model to its full exploration environment */
+.deeper{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px -24px -20px;padding:15px 24px;background:var(--ink);color:var(--surface);border-radius:0 0 7px 7px;font-family:var(--sans);font-size:16px;font-weight:500;text-decoration:none}
+.deeper .arr{font-size:20px;line-height:1;transition:transform .2s ease}
+.deeper:hover{background:#24313E;text-decoration:none}
+.deeper:hover .arr{transform:translateX(4px)}
+.deeper:focus-visible{outline-offset:-4px;outline-color:var(--surface)}
+@media (prefers-reduced-motion:reduce){.deeper .arr{transition:none}}
+@media (max-width:620px){.deeper{margin:20px -14px -16px;padding:14px}}
 </style>
 </head>
 <body>
@@ -200,7 +208,6 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <p>These conflicts differ from familiar collective action problems. In a tragedy of the commons, individuals gain at one another&rsquo;s expense. Here no member gains at another&rsquo;s expense, and the community is nothing over and above its members, yet each member can expect to do better while the community expects to do worse. The conflict lives in modal space, in what each member and the community can expect across possible outcomes, rather than in any single run. Because it requires neither irrational nor self-interested members, it can explain collective epistemic failures that would otherwise be attributed to one or the other.</p>
     </div>
     <ul class="links">
-      <li><a href="https://seanconte.github.io/aligned-failures-model/">Aligned failures model</a></li>
       <li><a href="https://seanconte.github.io/MWZD-misalignments/">MWZD-inspired model</a></li>
     </ul>
   </div>
@@ -219,6 +226,7 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
     </dl>
     <svg id="mc-curve" viewBox="0 0 640 176" role="img" aria-label="Member and majority accuracy as more members switch to the shared source" style="margin-top:12px"></svg>
     <div class="row"><button type="button" id="mc-new">Draw new worlds</button></div>
+    <a class="deeper" href="https://seanconte.github.io/aligned-failures-model/">Explore the full model<span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -232,7 +240,6 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <p>This gives one account of why diversity in evidence is valuable to a community.</p>
     </div>
     <ul class="links">
-      <li><a href="https://seanconte.github.io/modal-social/">Explore the models</a></li>
       <li><a href="https://drive.google.com/file/d/1s8-_KttspHELzn0ePdBJFln4BJ9OSF8i/view?usp=sharing">Slides</a></li>
     </ul>
     <figure class="phr" style="margin:0"><img class="shot" src="images/research-sorted-runs.jpg" alt="Sean Conte presenting a chart of sorted run outcomes" width="1050" height="703" loading="lazy"><figcaption>Photo by Alastair Norcross</figcaption></figure>
@@ -257,6 +264,7 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
     </div>
     <p class="note">Both bars are drawn to the same scale, where a full bar is 0.25, the largest variance a yes-or-no quantity can have.</p>
     <div class="row"><button type="button" id="ms-new">Draw new worlds</button></div>
+    <a class="deeper" href="https://seanconte.github.io/modal-social/">Explore the full models<span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -270,9 +278,6 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <p class="eq">EV = IV + SV + MV</p>
       <p>The total is fixed by the random variable being studied. How much each member tests, and whose results each member pools with their own, decide where the variance sits. The identity holds however the members go on to process their evidence.</p>
     </div>
-    <ul class="links">
-      <li><a href="https://seanconte.github.io/network-total-variance-model/">Evidential variance decomposition model</a></li>
-    </ul>
   </div>
   <div class="model">
     <p class="cap">Twelve members on a ring run trials of a coin that lands heads 60% of the time and pool their results with their neighbors. The block shows eight possible worlds, one per row, with the ring&rsquo;s world in front. Each stack is a member&rsquo;s pooled samples, heads below tails, and its top shows which way the member judges. Drag to turn the block; seen from straight above, it is a grid of judgments like the one in the previous section. The bar splits the variance of all pooled evidence across 400 simulated runs.</p>
@@ -297,6 +302,7 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <div class="ctl"><label for="ev-d"><span>Neighbors heard from</span> <output id="ev-d-out" for="ev-d">2</output></label><input type="range" id="ev-d" min="0" max="6" step="1" value="1"></div>
     </div>
     <div class="row"><button type="button" id="ev-new">Draw new evidence</button></div>
+    <a class="deeper" href="https://seanconte.github.io/network-total-variance-model/">Explore the full model<span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -309,9 +315,6 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <p>A community can polarize without anyone lying. If agents share only the evidence they believe will improve their peers&rsquo; accuracy, the community can form echo chambers that end in entrenchment or group-think, and these echo chambers form even when no one is cut off from opposing views.</p>
       <p>Every result a selective agent reports is real. The record they leave behind can still mislead as badly as fabricated data, which gives a way to model bias without any dishonest agent. I plan to return to this work with the variance framework, asking how sharing strategies interact with the structure of a community&rsquo;s evidence.</p>
     </div>
-    <ul class="links">
-      <li><a href="https://seanconte.github.io/network-trust-disclosure-model/">Network trust and disclosure model</a></li>
-    </ul>
   </div>
   <div class="model">
     <p class="cap">Twelve labs sit on a ring and test a new treatment B against a standard treatment that works half the time. B actually works 45% of the time, so the right conclusion is that B is worse. Each round, every lab runs ten trials and updates on its own results and, at half weight, on what its neighbors report. A selective lab reports a batch only when it currently believes B is better and the batch agrees. Selective labs are spread evenly around the ring.</p>
@@ -340,6 +343,7 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <div><dt>Equivalent fabrication</dt><dd id="sh-fab"></dd></div>
     </dl>
     <div class="row"><button type="button" id="sh-run">Draw other histories</button></div>
+    <a class="deeper" href="https://seanconte.github.io/network-trust-disclosure-model/">Explore the full model<span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -353,9 +357,6 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
       <p>At intermediate values a community still enters a cascade, though only after a longer run of independent votes, and the cascade it enters is far more likely to be right. The wise cascades theorem says that for any desired level of reliability, some <i>&tau;</i> and population size guarantee a cascade correct to that level. A community can acquire reliable authority that none of its members has, and past a certain point its members can ignore their own evidence without epistemic detriment.</p>
       <p>The extension I presented at Complex Networks, to parallel lanes of agents that sometimes communicate, is described below.</p>
     </div>
-    <ul class="links">
-      <li><a href="https://seanconte.github.io/cascades-model/">Crowds and cascades model</a></li>
-    </ul>
   </div>
   <div class="model">
     <p class="cap">Forty possible histories of the same vote. Fifty-one people vote in turn on a yes-or-no question. Each gets a private signal that is right 60% of the time and sees every earlier vote. Once one answer leads by <i>d*</i> votes, the weight on the crowd outweighs any private signal and everyone after follows. Each line is the running lead of the correct answer in one history.</p>
@@ -375,6 +376,7 @@ footer a{color:var(--ink2)}footer a:hover{color:var(--ink)}
     </dl>
     <svg id="wc-curve" viewBox="0 0 640 200" role="img" aria-label="Member accuracy and majority accuracy across values of tau" style="margin-top:14px"></svg>
     <p class="note">Computed exactly across the whole range of <i>&tau;</i>.</p>
+    <a class="deeper" href="https://seanconte.github.io/cascades-model/">Explore the full model<span class="arr" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
